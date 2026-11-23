@@ -206,6 +206,22 @@ _starship_async_done() {
 }
 add-zsh-hook precmd _starship_async_precmd # after starship's precmd, which captures $?
 
+# -----------------
+# Herdr resume
+# -----------------
+
+# herdr-core brings a terminal lost to a reboot back as a bare shell. The harness keeps the Claude
+# session each terminal ran; resume it at the first prompt, as if typed. A file test, no exec,
+# when there is nothing to resume.
+if [[ -n $HC_TERMINAL_ID && -f ${HARNESS_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/harness}/herdr/$HC_TERMINAL_ID.json ]]; then
+  _herdr_resume() {
+    add-zsh-hook -d precmd _herdr_resume
+    unfunction _herdr_resume
+    "$WORKSPACE/tools/harness/go/cmd/claude/main.sh" herdr resume
+  }
+  add-zsh-hook precmd _herdr_resume
+fi
+
 if [ -n "${ZSH_PROF+1}" ]; then
     zprof
 fi
