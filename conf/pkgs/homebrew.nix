@@ -106,6 +106,7 @@ let
         "slack"
         "drawio"
         "datagrip"
+        "dbeaver-community" # cfx RDS + Athena over IAM (aws-advanced-jdbc-wrapper)
         "temurin@21"
       ];
     in common ++ (if isPro then pro else home);
