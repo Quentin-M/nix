@@ -11,6 +11,10 @@
   # Repo checkouts, for out-of-store symlinks that apps write back to.
   repo = "${workspace}/infra/nix";
   harness = "${workspace}/tools/harness";
+  k9sDir =
+    if pkgs.stdenv.isDarwin
+    then "Library/Application Support/k9s"
+    else ".config/k9s";
 
   inherit (import ../conf/pkgs/homebrew.nix { inherit isPro; }) loginItems;
 
@@ -257,6 +261,8 @@ in
     };
     programs.btop.enable = true;
     programs.k9s.enable = true;
+    home.file."${k9sDir}/plugins.yaml".source = ../conf/k9s/plugins.yaml;
+    home.file."${k9sDir}/views.yaml".source = ../conf/k9s/views.yaml;
     programs.lazygit.enable = true;
     programs.fzf = {
       enable = true;
