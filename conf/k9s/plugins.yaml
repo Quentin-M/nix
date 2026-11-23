@@ -1,0 +1,28 @@
+plugins:
+  aws-ssm-node:
+    shortCut: s
+    description: "SSM Shell"
+    scopes:
+      - nodes
+    command: sh
+    background: false
+    confirm: false
+    args:
+      - -c
+      - |
+        # 1. Get Instance ID and Region from the node labels/spec
+        # The 'topology.kubernetes.io/region' label is standard in EKS
+        REGION=$(kubectl --context $CONTEXT get node $NAME -o jsonpath='{.metadata.labels.topology\.kubernetes\.io/region}')
+        INSTANCE_ID=$(kubectl --context $CONTEXT get node $NAME -o jsonpath='{.spec.providerID}' | awk -F'/' '{print $NF}')
+
+        # 2. Fallback for Region (if the label above is missing)
+        if [ -z "$REGION" ]; then
+          REGION=$(kubectl --context $CONTEXT get node $NAME -o jsonpath='{.metadata.labels.failure-domain\.beta\.kubernetes\.io/region}')
+        fi
+
+        echo "Connecting to $INSTANCE_ID in $REGION (Cluster: $CONTEXT)..."
+
+        # 3. Execute SSM using the dynamic REGION
+        AWS_REGION=$REGION \
+        AWS_PROFILE="${CONTEXT}-admin" \
+        sh -c "stty intr ^- ; aws ssm start-session --target $INSTANCE_ID --region $REGION; stty intr ^C"

@@ -1,0 +1,24 @@
+views:
+  # Adding '@:' often fixes the "ignored config" issue
+  v1/nodes@:
+    columns:
+      - 'AZ:.metadata.labels.topology\.kubernetes\.io/zone'
+      # Use IP instead of name
+      - NAME|W
+      - 'IP:.metadata.annotations.alpha\.kubernetes\.io/provided-node-ip'
+      - 'TYPE:.metadata.labels.beta\.kubernetes\.io/instance-type'
+      - STATUS
+      - VERSION
+      - PODS
+      - TAINTS
+      - CPU
+      - CPU/A
+      - "%CPU"
+      - MEM
+      - MEM/A
+      - "%MEM"
+      - AGE|S
+      # Only show these in wide mode
+      - ROLE|W
+      - GPU/A|W
+      - GPU/C|W
