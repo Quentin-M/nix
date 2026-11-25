@@ -27,6 +27,7 @@ $status\
 $jobs\
 $cmd_duration\
 $direnv\
+${env_var.SBX_SESSION}\
 $nix_shell\
 $mise\
 $aws\
@@ -71,6 +72,12 @@ style = "bg:green fg:base"
 # Lines added/deleted, inside the green git segment.
 [jobs]
 format = '[$symbol$number]($style) '
+
+# Inside a paddock sandbox session, which sets SBX_SESSION; hidden everywhere else.
+[env_var.SBX_SESSION]
+format = '[$symbol]($style) '
+symbol = "󰌾 sandbox"
+style = "bold green"
 
 [nix_shell]
 format = '[$symbol$state]($style) '
