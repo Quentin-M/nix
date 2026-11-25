@@ -207,6 +207,20 @@ _starship_async_done() {
 add-zsh-hook precmd _starship_async_precmd # after starship's precmd, which captures $?
 
 # -----------------
+# paddock
+# -----------------
+
+# cd into a devenv project enters its environment, sandboxed when its devenv.nix says so. The hook
+# text only changes with the launcher, so it is cached against it. A session's own shell skips it.
+_paddock=$WORKSPACE/tools/harness/src/paddock.sh
+if [[ -z $SBX_SESSION && -x $_paddock ]]; then
+  _paddock_hook=$ZSH_CACHE_DIR/init-paddock.zsh
+  [[ -s $_paddock_hook && $_paddock_hook -nt $_paddock ]] || "$_paddock" hook zsh >| $_paddock_hook
+  source $_paddock_hook
+fi
+unset _paddock _paddock_hook
+
+# -----------------
 # Herdr resume
 # -----------------
 
@@ -217,7 +231,7 @@ if [[ -n $HC_TERMINAL_ID && -f ${HARNESS_STATE:-${XDG_STATE_HOME:-$HOME/.local/s
   _herdr_resume() {
     add-zsh-hook -d precmd _herdr_resume
     unfunction _herdr_resume
-    "$WORKSPACE/tools/harness/go/cmd/claude/main.sh" herdr resume
+    "$WORKSPACE/tools/harness/src/paddock.sh" herdr resume
   }
   add-zsh-hook precmd _herdr_resume
 fi
