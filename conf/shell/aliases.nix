@@ -4,8 +4,7 @@
 }:
 let
   common = {
-    claude = "${workspace}/tools/harness/go/cmd/claude/main.sh"; # --omp | --codex | --oc pick another harness
-    omp = "${workspace}/tools/harness/go/cmd/claude/main.sh --omp"; # omp with the harness config (one config dir)
+    paddock = "${workspace}/tools/harness/src/paddock.sh"; # sandboxed claude; --omp | --codex | --oc pick another agent
     ls = "eza";
     cd = "z";
     lg = "lazygit";
