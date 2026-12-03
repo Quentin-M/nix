@@ -4,7 +4,7 @@
 }:
 let
   common = {
-    paddock = "${workspace}/tools/harness/src/paddock.sh"; # sandboxed claude; --omp | --codex | --oc pick another agent
+    paddock = "${workspace}/tools/paddock/src/paddock.sh"; # sandboxed claude; --omp | --codex | --oc pick another agent
     ls = "eza";
     cd = "z";
     lg = "lazygit";
