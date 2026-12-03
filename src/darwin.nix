@@ -31,9 +31,8 @@ in {
   # Fonts
   fonts.packages = with pkgs; [meslo-lgs-nf];
 
-  # work PKI root CA for Node (IT appends this to /etc/zshrc and /etc/bashrc, which nix-darwin owns).
-  environment.variables = if isPro then {NODE_EXTRA_CA_CERTS = "/etc/work-ca-bundle.pem";} else {};
   # Move externally written shell rc files (IT, Nix installer) aside so activation never aborts on them.
+  # Machine-local exports go in /etc/zshenv.local and /etc/bash.local, which the nix-darwin ones source.
   system.activationScripts.preActivation.text = ''
     for f in zshenv zshrc bashrc; do
       if [[ -e /etc/$f && $(readlink /etc/$f) != /etc/static/$f ]]; then

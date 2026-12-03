@@ -35,13 +35,14 @@
 
     # Outputs
     in {
+      # Keyed by user, dots as dashes: darwin-rebuild's #attr takes neither dots nor quotes.
       darwinConfigurations = {
         # Home
-        "Quentins-MacBook-Air" = mkDarwin { user = "mentalow"; system = "aarch64-darwin"; workspace = "/Users/mentalow/workspace"; };
+        "mentalow" = mkDarwin { user = "mentalow"; system = "aarch64-darwin"; workspace = "/Users/mentalow/workspace"; };
 
         # Work
-        "Quentins-MacBook-Air-Work" = mkDarwin { user = "quentin.machu-ext"; system = "aarch64-darwin"; isPro = true; workspace = "/Users/quentin.machu-ext/Workspace/q"; };
-        "Quentins-Laptop" = mkDarwin { user = "qmachu"; system = "aarch64-darwin"; isPro = true; workspace = "/Users/qmachu/Workspace/q"; };
+        "quentin-machu-ext" = mkDarwin { user = "quentin.machu-ext"; system = "aarch64-darwin"; isPro = true; workspace = "/Users/quentin.machu-ext/Workspace/q"; };
+        "qmachu" = mkDarwin { user = "qmachu"; system = "aarch64-darwin"; isPro = true; workspace = "/Users/qmachu/Workspace/q"; };
       };
       homeConfigurations = {
         "vagrant" = mkHomeManager { user = "vagrant"; system = "aarch64-linux"; home = "/home/vagrant"; workspace = "/home/vagrant/workspace"; };

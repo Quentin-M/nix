@@ -12,6 +12,9 @@ in
     specialArgs = {inherit pkgs inputs user isPro;};
 
     modules = [
+      # `darwinConfigurations.<user>.pkgs` is what `make nix-push` builds from.
+      {nixpkgs.pkgs = pkgs;}
+
       # Nix-darwin configuration
       ../src/darwin.nix
 
