@@ -11,8 +11,9 @@ fi
 if [[ $OSTYPE == 'darwin'* ]]; then
   # Build as the user, then switch with the pinned nix-darwin's own darwin-rebuild.
   # src/darwin.nix moves installer/IT-written /etc shell rc files aside on activation.
-  system=$(nix build --no-link --print-out-paths ".#darwinConfigurations.$(scutil --get LocalHostName).system")
-  sudo "$system/sw/bin/darwin-rebuild" switch --flake .
+  cfg=$(whoami | tr . -)
+  system=$(nix build --no-link --print-out-paths ".#darwinConfigurations.$cfg.system")
+  sudo "$system/sw/bin/darwin-rebuild" switch --flake ".#$cfg"
 # Linux
 else
   # Remove any existing backup files to avoid interactive prompts

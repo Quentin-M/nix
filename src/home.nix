@@ -117,15 +117,19 @@ in
       };
 
       # Git signing key: first available wins; sk keys last since they need a physical touch.
-      activation.setupGitSigning = config.lib.dag.entryAfter ["writeBoundary"] ''
+      # The key signs for the personal email and for whatever ~/.config/git/local sets.
+      activation.setupGitSigning = config.lib.dag.entryAfter ["linkGeneration"] ''
         for key in "$HOME"/.ssh/id_ed25519 "$HOME"/.ssh/id_rsa "$HOME"/.ssh/id_ed25519_sk*; do
           [[ -f $key && $key != *.pub ]] && break
           key=
         done
         if [[ -n $key ]]; then
           $DRY_RUN_CMD ln -sf "$key" "$HOME/.ssh/git_signing_key"
+          principals=quentin@machu.dev
+          email=$(${lib.getExe config.programs.git.package} -C / config --global --includes --get user.email || true)
+          [[ -n $email && $email != "$principals" ]] && principals+=",$email"
           for pub in "$HOME"/.ssh/id_*.pub; do
-            [[ -f $pub ]] && printf 'quentin@machu.dev %s\nwork@example.com %s\n' "$(<"$pub")" "$(<"$pub")"
+            [[ -f $pub ]] && printf '%s %s\n' "$principals" "$(<"$pub")"
           done > "$HOME/.ssh/allowed_signers"
         else
           echo "WARNING: No SSH key found for git signing (looked for id_ed25519, id_rsa, id_ed25519_sk*)"
@@ -339,6 +343,15 @@ in
     # Git
     programs.git = {
       enable = true;
+      # Machine-local settings (work email, review bot) stay out of the repo; Q's own repos still
+      # commit as the personal email.
+      includes = [
+        {path = "~/.config/git/local";}
+        {
+          condition = "hasconfig:remote.*.url:git@github.com:Quentin-M/**";
+          contents.user.email = "quentin@machu.dev";
+        }
+      ];
       settings =
         {
           merge = {conflictstyle = "diff3";};
@@ -358,7 +371,7 @@ in
           "gpg \"ssh\"".allowedSignersFile = "~/.ssh/allowed_signers";
           user = {
             name = "Quentin Machu";
-            email = if isPro then "work@example.com" else "quentin@machu.dev";
+            email = "quentin@machu.dev";
           };
         };
       signing = {
