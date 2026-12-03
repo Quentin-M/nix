@@ -5,71 +5,30 @@ let
     let
       common = [
         "multiplex-term/tap"
-        "typewhisper/tap"
         "fif7y/tap"
         { name = "involvex/youtube-music-cli"; clone_target = "https://github.com/involvex/youtube-music-cli.git"; }
       ];
       home = [
         "hashicorp/tap"
       ];
-      pro = [
-        "didhd/tap" # amazon-bedrock-client
-      ];
-    in common ++ (if isPro then pro else home);
+    in common ++ (if isPro then [] else home);
 
   brews =
     let
       common = [
-        "mas"          # let nix install mac app store apps
-        "ykman"
-        "gh"
-        "uv"
-        "xcodegen" # generates Multiplex.xcodeproj
-        "swiftlint" # Multiplex build/lint dependency
         "multiplex-term/tap/mpx" # binds this machine to the Multiplex app
-        "gnupg"
-        "actionlint"
-        "mpv" # playback for the YouTube Music TUIs (ytm-player loads libmpv)
-        "yt-dlp"
+        "mpv" # playback for the YouTube Music TUIs (ytm-player loads libmpv from /opt/homebrew/lib)
         "involvex/youtube-music-cli/youtube-music-cli" # ymc, YouTube Music TUI
-        # tools/paddock: proof capture and terminal recordings
-        "ffmpeg"
-        "vhs"
-        "d2"
-        "graphviz"
-        "tmux"
-      ];
-      home = [
-        "wireguard-tools"
-        "ansible"
       ];
       pro = [
-        # (api build deps)
-        "pkg-config"
-        "cairo"
-        "pango"
-        "libpng"
-        "jpeg"
-        "giflib"
-        "librsvg"
-        "pixman"
-        # work tooling
-        "libpq"
-        "logcli"
-        "moon"
-        "proto"
-        "node"
-        "redis"
-        "jdtls"
-        "openjdk@17"
+        "moon" # nixpkgs 26.05 moon 1.41.8 fails to build (sdd 4.1.1 vs newer rustc)
       ];
-    in common ++ (if isPro then pro else home);
+    in common ++ (if isPro then pro else []);
 
   casks =
     let
       common = [
         "brave-browser"
-        "iterm2"
         "herdr-app"
         "bettershot"
         "claude"
@@ -92,7 +51,6 @@ let
         "hammerspoon" # volume keys -> Wave Link mix (conf/hammerspoon)
         "focusrite-control" # Scarlett 6i6 2nd gen; focusrite-control-2 only drives 4th gen+
         "obsidian"
-        "typewhisper/tap/typewhisper"
       ];
       home = [
         "lulu" # outbound firewall; the work MDM blocks its network extension
@@ -107,7 +65,6 @@ let
         "drawio"
         "datagrip"
         "dbeaver-community" # cfx RDS + Athena over IAM (aws-advanced-jdbc-wrapper)
-        "temurin@21"
       ];
     in common ++ (if isPro then pro else home);
 
