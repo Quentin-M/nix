@@ -100,6 +100,29 @@
     pgcli
     weechat
     websocat # Wave Link JSON-RPC from Hammerspoon
+    # CLI tools (moved from Homebrew)
+    yubikey-manager
+    gh
+    uv
+    gnupg
+    actionlint
+    yt-dlp
+    ffmpeg
+    vhs
+    d2
+    graphviz
+    tmux
+  ] ++ lib.optionals stdenv.isDarwin [
+    xcodegen # generates Multiplex.xcodeproj
+    swiftlint # Multiplex build/lint dependency
+  ] ++ lib.optionals (!isPro) [
+    wireguard-tools
+    ansible
+  ] ++ lib.optionals isPro [
+    postgresql # psql, pg_dump, pg_restore
+    grafana-loki # logcli
+    proto
+    redis
   ];
 in
   with pkgs; {
@@ -220,17 +243,14 @@ in
         fi
       '';
 
-      # uv tools (requires uv from brews, macOS only): it2 for Claude Code team mode,
-      # ytm-player for the `ytm` YouTube Music TUI.
+      # uv tools (macOS only): ytm-player for the `ytm` YouTube Music TUI.
       activation.installUvTools = config.lib.dag.entryAfter ["writeBoundary" "installPackages"] ''
         if [[ "$(uname)" == "Darwin" ]]; then
           PATH="${config.home.path}/bin:/opt/homebrew/bin:$PATH"
           if command -v uv &>/dev/null; then
-            for tool in it2 ytm-player; do
-              if ! uv tool list 2>/dev/null | grep -q "^$tool "; then
-                $DRY_RUN_CMD uv tool install --force "$tool"
-              fi
-            done
+            if ! uv tool list 2>/dev/null | grep -q "^ytm-player "; then
+              $DRY_RUN_CMD uv tool install --force ytm-player
+            fi
           fi
         fi
       '';
@@ -241,7 +261,7 @@ in
     programs.nix-index-database.comma.enable = true;
 
     # Catppuccin Mocha for every enabled program it has a port for (bat, delta, zed, btop,
-    # k9s, fzf, eza, atuin, lazygit). nvim (AstroNvim), starship, herdr and iTerm2 set it
+    # k9s, fzf, eza, atuin, lazygit). nvim (AstroNvim), starship and herdr set it
     # in their own config; zsh highlighting is fast-syntax-highlighting (zshrc).
     catppuccin = {
       enable = true;
@@ -329,18 +349,6 @@ in
 
     # Herdr - out-of-store so its settings UI can write back.
     xdg.configFile."herdr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${paddock}/config/herdr/config.toml";
-
-    # iTerm2 - loads all settings from conf/iterm2/com.googlecode.iterm2.plist and writes
-    # every change straight back to it (save mode 2 = automatically). Machine-local state
-    # (NS*, SU*, NoSync* keys) stays in ~/Library/Preferences.
-    # Option+Left/Right are deliberately unmapped: herdr's kitty keyboard protocol strips the
-    # ESC from "send ESC b/f" remaps; the native ESC[1;3D/C is bound to word movement in zshrc.
-    targets.darwin.defaults."com.googlecode.iterm2" = lib.mkIf stdenv.isDarwin {
-      PrefsCustomFolder = "${repo}/conf/iterm2";
-      LoadPrefsFromCustomFolder = true;
-      NoSyncNeverRemindPrefsChangesLostForFile = true;
-      NoSyncNeverRemindPrefsChangesLostForFile_selection = 2;
-    };
 
     # Git
     programs.git = {
