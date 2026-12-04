@@ -36,7 +36,6 @@
       "elgato-wave-link"
       "hammerspoon" # volume keys -> Wave Link mix (conf/hammerspoon)
       "focusrite-control" # Scarlett 6i6 2nd gen; focusrite-control-2 only drives 4th gen+
-      "obsidian"
     ];
     # Login Items, applied by home.nix: exactly this list, anything else is removed.
     loginItems = [
