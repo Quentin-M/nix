@@ -27,10 +27,17 @@
   };
 
   outputs = inputs: let
+    # Our packages, one dir each under pkgs/. paddock's sandboxes apply this same overlay to their own nixpkgs through a `# input` line in their devenv.nix.
+    overlay = final: prev:
+      prev.lib.packagesFromDirectoryRecursive {
+        inherit (final) callPackage;
+        directory = ./pkgs;
+      };
+
     pkgsFor = system:
       import inputs.nixpkgs {
         inherit system;
-        overlays = [inputs.herdr.overlays.default];
+        overlays = [overlay inputs.herdr.overlays.default];
         config.allowUnfree = true;
       };
 
@@ -88,6 +95,8 @@
           ];
       };
   in {
+    overlays.default = overlay;
+
     # Keyed by user, dots as dashes: darwin-rebuild's #attr takes neither dots nor quotes.
     darwinConfigurations = {
       mentalow = darwin {
