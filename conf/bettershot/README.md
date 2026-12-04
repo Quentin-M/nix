@@ -9,4 +9,4 @@ under `@HOME@`.
 repo (then commit) and `appsync restore` quits BetterShot, applies the repo settings and relaunches.
 
 Permissions, onboarding, the last region, the file name counter and the cloud upload account stay
-on each Mac (`DEVICE_KEYS` in `prefs.py`). Test: `./prefs_test.sh`.
+on each Mac (`device_keys` in `../shell/plistsync.py`). Test: `python3 -I ../shell/plistsync_test.py`.

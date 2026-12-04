@@ -12,8 +12,8 @@ DockDoor Pro replaces the macOS Dock. It has no iCloud sync, so this folder carr
 - `appsync restore` - quit DockDoor Pro, apply the repo settings, relaunch.
 
 The license token, updater state, window frames, onboarding state, file-tray bookmarks and the
-profile picked per display stay on each Mac (`DEVICE_KEYS` in `prefs.py`). Grant Accessibility
-and Screen Recording once per Mac.
+profile picked per display stay on each Mac (`device_keys` in `../shell/plistsync.py`). Grant
+Accessibility and Screen Recording once per Mac.
 
 `nas-folder.swift` draws an SF Symbol embossed on the macOS folder icon, like Downloads:
 `swift nas-folder.swift out.png "$(mktemp -d)" server.rack`.
