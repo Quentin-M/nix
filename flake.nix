@@ -37,7 +37,25 @@
     pkgsFor = system:
       import inputs.nixpkgs {
         inherit system;
-        overlays = [overlay inputs.herdr.overlays.default];
+        overlays = [
+          overlay
+          inputs.herdr.overlays.default
+          # macOS 27 dyld rejects nixpkgs' libffi-trampolines.dylib ("seg_count exceeds number of
+          # segments"), so cachix aborts on its first ffi closure. Apple's /usr/lib/libffi.dylib loads.
+          (final: prev:
+            prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+              cachix = prev.runCommand "cachix-${prev.cachix.version}" {
+                nativeBuildInputs = [prev.cctools prev.darwin.sigtool];
+                meta.mainProgram = "cachix";
+              } ''
+                cp -r ${prev.lib.getBin prev.cachix} $out
+                chmod -R u+w $out
+                ffi=$(otool -L $out/bin/cachix | awk '/libffi/ {print $1}')
+                install_name_tool -change "$ffi" /usr/lib/libffi.dylib $out/bin/cachix
+                codesign -f -s - $out/bin/cachix
+              '';
+            })
+        ];
         config.allowUnfree = true;
       };
 
