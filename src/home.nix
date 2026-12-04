@@ -18,6 +18,12 @@
 
   inherit (import ../conf/pkgs/homebrew.nix { inherit isPro; }) loginItems;
 
+  # App settings <-> repo (DockDoor Pro, Wave Link, BetterShot, Alfred). nixpkgs python3, so appsync
+  # works without Xcode or the Command Line Tools.
+  appsync = pkgs.writeShellScriptBin "appsync" ''
+    PATH=${pkgs.python3}/bin:$PATH exec "${repo}/conf/shell/appsync.sh" "$@"
+  '';
+
   shellAliases = import ../conf/shell/aliases.nix {
     inherit workspace;
     inherit (pkgs.stdenv) isDarwin;
@@ -53,12 +59,6 @@
     unixtools.watch
 
     # build tools
-    gcc
-    stdenv.cc.cc.lib # gcc runtime libraries including libatomic.so.1
-    ncurses.dev # ncurses headers for building
-    autoconf
-    automake
-    cmake
     wget
 
     # shell utilities
@@ -69,7 +69,6 @@
     awscli2
     kubectl
     kubectx
-    devcontainer
 
     # nvim nix tooling (neovim itself installed via programs.neovim below)
     nixd
@@ -86,7 +85,6 @@
 
     # Runtimes / managers
     mise # also provides bun, node, go, terraform (~/.config/mise/config.toml)
-    pnpm
 
     # AI coding agents
     herdr # agent multiplexer, used with Multiplex on Vision Pro (upstream master, see flake.nix)
@@ -97,7 +95,6 @@
     ipmitool
     htop
     jq
-    pgcli
     weechat
     websocat # Wave Link JSON-RPC from Hammerspoon
     # CLI tools (moved from Homebrew)
@@ -113,6 +110,7 @@
     graphviz
     tmux
   ] ++ lib.optionals stdenv.isDarwin [
+    appsync
     xcodegen # generates Multiplex.xcodeproj
     swiftlint # Multiplex build/lint dependency
   ] ++ lib.optionals (!isPro) [
@@ -141,119 +139,111 @@ in
         EZA_CONFIG_DIR = "${config.xdg.configHome}/eza"; # macOS default is ~/Library/Application Support
       };
 
-      # Git signing key: first available wins; sk keys last since they need a physical touch.
-      # The key signs for the personal email and for whatever ~/.config/git/local sets.
-      activation.setupGitSigning = config.lib.dag.entryAfter ["linkGeneration"] ''
-        for key in "$HOME"/.ssh/id_ed25519 "$HOME"/.ssh/id_rsa "$HOME"/.ssh/id_ed25519_sk*; do
-          [[ -f $key && $key != *.pub ]] && break
-          key=
-        done
-        if [[ -n $key ]]; then
-          $DRY_RUN_CMD ln -sf "$key" "$HOME/.ssh/git_signing_key"
-          principals=quentin@machu.dev
-          email=$(${lib.getExe config.programs.git.package} -C / config --global --includes --get user.email || true)
-          [[ -n $email && $email != "$principals" ]] && principals+=",$email"
-          for pub in "$HOME"/.ssh/id_*.pub; do
-            [[ -f $pub ]] && printf '%s %s\n' "$principals" "$(<"$pub")"
-          done > "$HOME/.ssh/allowed_signers"
-        else
-          echo "WARNING: No SSH key found for git signing (looked for id_ed25519, id_rsa, id_ed25519_sk*)"
-        fi
-      '';
-
-      activation.sshControlDir = config.lib.dag.entryAfter ["writeBoundary"] ''
-        $DRY_RUN_CMD mkdir -p -m 700 "$HOME/.ssh/cm"
-      '';
-
-      # Herdr agent-state integrations for claude, omp and codex. Idempotent.
-      activation.setupHerdrIntegrations = config.lib.dag.entryAfter ["writeBoundary" "installPackages"] ''
-        PATH="${config.home.path}/bin:/opt/homebrew/bin:$PATH"
-        if command -v herdr &>/dev/null; then
-          for agent in claude omp codex; do
-            herdr integration status 2>/dev/null | grep -q "^$agent: current" \
-              || $DRY_RUN_CMD herdr integration install "$agent" \
-              || echo "herdr: skipped $agent integration (agent not installed yet), rerun after first launch"
-          done
-        fi
-      '';
-
-      # Herdr app: carries every file of tools/paddock/config/herdr/app into ~/.config/herdr-app, which
-      # the app owns otherwise. Linked so the app's writes (zoom, keys) land in the repo; images
-      # copied, since the app never loads those through a link. Swapped in by rename and only when
-      # different: the app reloads on every change and keeps what it read mid-swap. Its watcher
-      # skips link targets: after editing a mod there, `touch -h` its main.js link.
-      activation.setupHerdrApp = config.lib.dag.entryAfter ["linkGeneration"] ''
-        src=${paddock}/config/herdr/app
-        dst=${config.xdg.configHome}/herdr-app
-        (cd "$src" && find . -type f) | while read -r f; do
-          f=''${f#./}
-          $DRY_RUN_CMD mkdir -p "$dst/$(dirname "$f")"
-          case $f in
-            *.svg | *.png)
-              [[ ! -L $dst/$f ]] && cmp -s "$src/$f" "$dst/$f" && continue
-              $DRY_RUN_CMD cp "$src/$f" "$dst/$f.new" ;;
-            *)
-              [[ $(readlink "$dst/$f") == "$src/$f" ]] && continue
-              $DRY_RUN_CMD ln -sfn "$src/$f" "$dst/$f.new" ;;
-          esac
-          $DRY_RUN_CMD mv -f "$dst/$f.new" "$dst/$f"
-        done
-      '';
-
-      # DockDoor Pro, Wave Link, BetterShot, Alfred: a new Mac takes the repo settings once;
-      # `appsync backup|restore` syncs after that.
-      activation.setupAppSettings = config.lib.dag.entryAfter ["writeBoundary"] ''
-        if [[ "$(uname)" == "Darwin" ]]; then
-          $DRY_RUN_CMD "${repo}/conf/shell/appsync.sh" seed || echo "appsync seed: an app failed, see above; the switch goes on" >&2
-        fi
-      '';
-
-      # Free Cmd+Space for Alfred: disable Spotlight's "Show Spotlight search" (id 64).
-      # -dict-add edits one entry; a plain write would replace every symbolic hotkey.
-      activation.disableSpotlightHotkey = config.lib.dag.entryAfter ["writeBoundary"] ''
-        if [[ "$(uname)" == "Darwin" ]]; then
-          $DRY_RUN_CMD /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
-            '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
-          $DRY_RUN_CMD /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
-        fi
-      '';
-
-      # Login Items match conf/pkgs/homebrew.nix: stale ones removed, missing ones added.
-      # Apps not installed yet are skipped until the next switch.
-      activation.setupLoginItems = config.lib.dag.entryAfter ["writeBoundary"] ''
-        if [[ "$(uname)" == "Darwin" ]]; then
-          want=()
-          for app in ${pkgs.lib.escapeShellArgs loginItems}; do
-            [[ -d $app ]] && want+=("$app")
-          done
-          $DRY_RUN_CMD /usr/bin/osascript - "''${want[@]}" <<'APPLESCRIPT'
-        on run argv
-          tell application "System Events"
-            repeat with i from (count of login items) to 1 by -1
-              set p to path of login item i
-              if p is missing value or argv does not contain p then delete login item i
-            end repeat
-            set have to path of every login item
-            repeat with p in argv
-              if have does not contain (contents of p) then make login item at end with properties {path:(contents of p), hidden:false}
-            end repeat
-          end tell
-        end run
-        APPLESCRIPT
-        fi
-      '';
-
-      # uv tools (macOS only): ytm-player for the `ytm` YouTube Music TUI.
-      activation.installUvTools = config.lib.dag.entryAfter ["writeBoundary" "installPackages"] ''
-        if [[ "$(uname)" == "Darwin" ]]; then
-          PATH="${config.home.path}/bin:/opt/homebrew/bin:$PATH"
-          if command -v uv &>/dev/null; then
-            if ! uv tool list 2>/dev/null | grep -q "^ytm-player "; then
-              $DRY_RUN_CMD uv tool install --force ytm-player
+      activation =
+        {
+          # Git signing key: first available wins; sk keys last since they need a physical touch.
+          # The key signs for the personal email and for whatever ~/.config/git/local sets.
+          setupGitSigning = config.lib.dag.entryAfter ["linkGeneration"] ''
+            for key in "$HOME"/.ssh/id_ed25519 "$HOME"/.ssh/id_rsa "$HOME"/.ssh/id_ed25519_sk*; do
+              [[ -f $key && $key != *.pub ]] && break
+              key=
+            done
+            if [[ -n $key ]]; then
+              $DRY_RUN_CMD ln -sf "$key" "$HOME/.ssh/git_signing_key"
+              principals=quentin@machu.dev
+              email=$(${lib.getExe config.programs.git.package} -C / config --global --includes --get user.email || true)
+              [[ -n $email && $email != "$principals" ]] && principals+=",$email"
+              for pub in "$HOME"/.ssh/id_*.pub; do
+                [[ -f $pub ]] && printf '%s %s\n' "$principals" "$(<"$pub")"
+              done > "$HOME/.ssh/allowed_signers"
+            else
+              echo "WARNING: No SSH key found for git signing (looked for id_ed25519, id_rsa, id_ed25519_sk*)"
             fi
-          fi
-        fi
-      '';
+          '';
+
+          sshControlDir = config.lib.dag.entryAfter ["writeBoundary"] ''
+            $DRY_RUN_CMD mkdir -p -m 700 "$HOME/.ssh/cm"
+          '';
+
+          # Herdr agent-state integrations for claude, omp and codex. Idempotent.
+          setupHerdrIntegrations = config.lib.dag.entryAfter ["writeBoundary" "installPackages"] ''
+            PATH="${config.home.path}/bin:/opt/homebrew/bin:$PATH"
+            if command -v herdr &>/dev/null; then
+              for agent in claude omp codex; do
+                herdr integration status 2>/dev/null | grep -q "^$agent: current" \
+                  || $DRY_RUN_CMD herdr integration install "$agent" \
+                  || echo "herdr: skipped $agent integration (agent not installed yet), rerun after first launch"
+              done
+            fi
+          '';
+
+          # Herdr app: carries every file of tools/paddock/config/herdr/app into ~/.config/herdr-app, which
+          # the app owns otherwise. Linked so the app's writes (zoom, keys) land in the repo; images
+          # copied, since the app never loads those through a link. Swapped in by rename and only when
+          # different: the app reloads on every change and keeps what it read mid-swap. Its watcher
+          # skips link targets: after editing a mod there, `touch -h` its main.js link.
+          setupHerdrApp = config.lib.dag.entryAfter ["linkGeneration"] ''
+            src=${paddock}/config/herdr/app
+            dst=${config.xdg.configHome}/herdr-app
+            (cd "$src" && find . -type f) | while read -r f; do
+              f=''${f#./}
+              $DRY_RUN_CMD mkdir -p "$dst/$(dirname "$f")"
+              case $f in
+                *.svg | *.png)
+                  [[ ! -L $dst/$f ]] && cmp -s "$src/$f" "$dst/$f" && continue
+                  $DRY_RUN_CMD cp "$src/$f" "$dst/$f.new" ;;
+                *)
+                  [[ $(readlink "$dst/$f") == "$src/$f" ]] && continue
+                  $DRY_RUN_CMD ln -sfn "$src/$f" "$dst/$f.new" ;;
+              esac
+              $DRY_RUN_CMD mv -f "$dst/$f.new" "$dst/$f"
+            done
+          '';
+        }
+        // lib.optionalAttrs stdenv.isDarwin {
+          # DockDoor Pro, Wave Link, BetterShot, Alfred: a new Mac takes the repo settings once;
+          # `appsync backup|restore` syncs after that.
+          setupAppSettings = config.lib.dag.entryAfter ["writeBoundary"] ''
+            $DRY_RUN_CMD ${lib.getExe appsync} seed || echo "appsync seed: an app failed, see above; the switch goes on" >&2
+          '';
+
+          # Free Cmd+Space for Alfred: disable Spotlight's "Show Spotlight search" (id 64).
+          # -dict-add edits one entry; a plain write would replace every symbolic hotkey.
+          disableSpotlightHotkey = config.lib.dag.entryAfter ["writeBoundary"] ''
+            $DRY_RUN_CMD /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
+              '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
+            $DRY_RUN_CMD /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+          '';
+
+          # Login Items match conf/pkgs/homebrew.nix: stale ones removed, missing ones added.
+          # Apps not installed yet are skipped until the next switch.
+          setupLoginItems = config.lib.dag.entryAfter ["writeBoundary"] ''
+            want=()
+            for app in ${pkgs.lib.escapeShellArgs loginItems}; do
+              [[ -d $app ]] && want+=("$app")
+            done
+            $DRY_RUN_CMD /usr/bin/osascript - "''${want[@]}" <<'APPLESCRIPT'
+          on run argv
+            tell application "System Events"
+              repeat with i from (count of login items) to 1 by -1
+                set p to path of login item i
+                if p is missing value or argv does not contain p then delete login item i
+              end repeat
+              set have to path of every login item
+              repeat with p in argv
+                if have does not contain (contents of p) then make login item at end with properties {path:(contents of p), hidden:false}
+              end repeat
+            end tell
+          end run
+          APPLESCRIPT
+          '';
+
+          # ytm-player for the `ytm` YouTube Music TUI; macOS only, it loads libmpv from Homebrew.
+          installUvTools = config.lib.dag.entryAfter ["writeBoundary" "installPackages"] ''
+            ${lib.getExe uv} tool list 2>/dev/null | grep -q "^ytm-player " \
+              || $DRY_RUN_CMD ${lib.getExe uv} tool install --force ytm-player
+          '';
+        };
     };
 
     # Nix-index with the weekly prebuilt database; `, cmd` runs any nixpkgs binary.
@@ -459,15 +449,6 @@ in
 
     # Hammerspoon (volume keys -> Wave Link)
     home.file.".hammerspoon".source = config.lib.file.mkOutOfStoreSymlink "${repo}/conf/hammerspoon";
-
-    # App settings <-> repo: DockDoor Pro, Wave Link, BetterShot, Alfred
-    home.file.".local/bin/appsync" = {
-      executable = true;
-      text = ''
-        #!/usr/bin/env bash
-        exec "${repo}/conf/shell/appsync.sh" "$@"
-      '';
-    };
 
     # Privileges.app grants admin before sudo, for make and scripts too (~/.local/bin precedes /usr/bin)
     home.file.".local/bin/sudo" = lib.mkIf isPro { source = config.lib.file.mkOutOfStoreSymlink "${repo}/conf/shell/sudo.sh"; };

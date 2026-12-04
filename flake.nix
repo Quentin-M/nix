@@ -1,8 +1,6 @@
 {
   inputs = {
-      nixpkgs = {
-      url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
-    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     nixdarwin = {
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -29,24 +27,95 @@
   };
 
   outputs = inputs: let
-    # Make functions
-    mkHomeManager = import ./lib/mkHome.nix { inherit inputs; };
-    mkDarwin = import ./lib/mkDarwin.nix { inherit inputs; };
-
-    # Outputs
-    in {
-      # Keyed by user, dots as dashes: darwin-rebuild's #attr takes neither dots nor quotes.
-      darwinConfigurations = {
-        # Home
-        "mentalow" = mkDarwin { user = "mentalow"; system = "aarch64-darwin"; workspace = "/Users/mentalow/workspace"; };
-
-        # Work
-        "quentin-machu-ext" = mkDarwin { user = "quentin.machu-ext"; system = "aarch64-darwin"; isPro = true; workspace = "/Users/quentin.machu-ext/Workspace/q"; };
-        "qmachu" = mkDarwin { user = "qmachu"; system = "aarch64-darwin"; isPro = true; workspace = "/Users/qmachu/Workspace/q"; };
+    pkgsFor = system:
+      import inputs.nixpkgs {
+        inherit system;
+        overlays = [inputs.herdr.overlays.default];
+        config.allowUnfree = true;
       };
-      homeConfigurations = {
-        "vagrant" = mkHomeManager { user = "vagrant"; system = "aarch64-linux"; home = "/home/vagrant"; workspace = "/home/vagrant/workspace"; };
-        "mentalow" = mkHomeManager { user = "mentalow"; system = "x86_64-linux"; home = "/home/mentalow"; workspace = "/home/mentalow/workspace"; };
+
+    homeModules = [
+      inputs.nix-index-database.homeModules.default
+      inputs.catppuccin.homeModules.catppuccin
+      ./src/home.nix
+    ];
+
+    darwin = {
+      user,
+      workspace,
+      isPro ? false,
+    }: let
+      pkgs = pkgsFor "aarch64-darwin";
+    in
+      inputs.nixdarwin.lib.darwinSystem {
+        specialArgs = {inherit user isPro;};
+        modules = [
+          # `darwinConfigurations.<user>.pkgs` is what `make nix-push` builds from.
+          {nixpkgs.pkgs = pkgs;}
+          ./src/darwin.nix
+          inputs.homemanager.darwinModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "backup";
+              extraSpecialArgs = {inherit isPro workspace;};
+              users.${user}.imports = homeModules;
+            };
+            users.users.${user}.home = "/Users/${user}"; # https://github.com/nix-community/home-manager/issues/4026
+          }
+        ];
+      };
+
+    linux = {
+      user,
+      system,
+      workspace,
+    }:
+      inputs.homemanager.lib.homeManagerConfiguration {
+        pkgs = pkgsFor system;
+        extraSpecialArgs = {
+          inherit workspace;
+          isPro = false;
+        };
+        modules =
+          homeModules
+          ++ [
+            {
+              home.username = user;
+              home.homeDirectory = "/home/${user}";
+            }
+          ];
+      };
+  in {
+    # Keyed by user, dots as dashes: darwin-rebuild's #attr takes neither dots nor quotes.
+    darwinConfigurations = {
+      mentalow = darwin {
+        user = "mentalow";
+        workspace = "/Users/mentalow/workspace";
+      };
+      quentin-machu-ext = darwin {
+        user = "quentin.machu-ext";
+        isPro = true;
+        workspace = "/Users/quentin.machu-ext/Workspace/q";
+      };
+      qmachu = darwin {
+        user = "qmachu";
+        isPro = true;
+        workspace = "/Users/qmachu/Workspace/q";
       };
     };
+    homeConfigurations = {
+      vagrant = linux {
+        user = "vagrant";
+        system = "aarch64-linux";
+        workspace = "/home/vagrant/workspace";
+      };
+      mentalow = linux {
+        user = "mentalow";
+        system = "x86_64-linux";
+        workspace = "/home/mentalow/workspace";
+      };
+    };
+  };
 }

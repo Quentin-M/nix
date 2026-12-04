@@ -1,4 +1,4 @@
-result/
+result
 .vagrant/
 conf/weechat/sec.conf
 conf/alfred/Alfred.alfredpreferences/remote/

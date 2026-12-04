@@ -44,7 +44,6 @@ in {
   # System packages.
   environment.systemPackages = with pkgs; [
     pinentry_mac # yubikey PIN UI
-    yubikey-personalization # yubikey tool
   ];
 
   # Homebrew
