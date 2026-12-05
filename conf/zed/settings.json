@@ -1,0 +1,18 @@
+{
+  "ui_font_family": "MesloLGS NF",
+  "buffer_font_family": "MesloLGS NF",
+  "terminal": {
+    "font_family": "MesloLGS NF"
+  },
+  "disable_ai": true,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "project_panel": {
+    "dock": "left",
+    "starts_open": true,
+    "auto_reveal_entries": false
+  }
+}

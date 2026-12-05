@@ -270,10 +270,14 @@ in
       enable = true;
       config.style = "-numbers";
     };
-    # Zed: app + `zed` CLI come from the cask; settings merge into the mutable settings.json.
+    # Zed: app + `zed` CLI come from the cask; settings and keymap merge into the mutable JSON files.
+    # Theme and icons come from `catppuccin`; Go is built in.
     programs.zed-editor = {
       enable = stdenv.isDarwin;
       package = null;
+      extensions = ["nix" "java" "make" "terraform" "zig" "proto"];
+      userSettings = lib.importJSON ../conf/zed/settings.json;
+      userKeymaps = lib.importJSON ../conf/zed/keymap.json;
     };
     programs.btop.enable = true;
     programs.k9s.enable = true;
