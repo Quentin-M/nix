@@ -2,6 +2,7 @@
   common = {
     taps = [
       "multiplex-term/tap"
+      "typewhisper/tap"
       "fif7y/tap"
       {
         name = "involvex/youtube-music-cli";
@@ -36,6 +37,7 @@
       "elgato-wave-link"
       "hammerspoon" # volume keys -> Wave Link mix (conf/hammerspoon)
       "focusrite-control" # Scarlett 6i6 2nd gen; focusrite-control-2 only drives 4th gen+
+      "typewhisper/tap/typewhisper" # speech-to-text
     ];
     # Login Items, applied by home.nix: exactly this list, anything else is removed.
     loginItems = [
@@ -45,6 +47,7 @@
       "/Applications/Hammerspoon.app"
       "/Applications/BetterShot.app"
       "/Applications/Stats.app"
+      "/Applications/TypeWhisper.app"
     ];
   };
 

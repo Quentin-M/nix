@@ -11,7 +11,9 @@ Alfred Preferences land in the repo as you make them; commit them.
 - `snippets/`, `workflows/` - Gallery workflows update themselves in place.
 - `workflows/user.workflow.caffeinate/` - `caff 1h`, `caff 30m`, `caff off` (also `decaf`, `uncaffeinate`). Blocks every sleep, display unplug included, via a sudoers rule in `src/darwin.nix`.
 
-`appsync restore` relaunches Alfred after a pull. Out of git: `remote/` (Alfred Remote cache) and
+`appsync restore` relaunches Alfred after a pull. `make nix` relaunches a running Alfred when the
+set of apps in `/Applications` changed since the last switch, since Alfred can miss apps installed
+while it runs. Out of git: `remote/` (Alfred Remote cache) and
 `workflows/*/prefs.plist` (workflow configuration, which can hold API keys). The license and the
 clipboard history stay in `~/Library/Application Support/Alfred`.
 

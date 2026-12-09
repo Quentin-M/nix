@@ -7,7 +7,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 repo="$tmp/repo"
 local_dir="$repo/Alfred.alfredpreferences/preferences/local"
-mkdir -p "$repo" "$tmp/bin" "$local_dir/AAA/hotkey"
+mkdir -p "$repo" "$tmp/bin" "$tmp/apps" "$local_dir/AAA/hotkey"
 cp "$here/alfred.sh" "$repo/"
 printf '{"default":{"key":49,"mod":1048576}}' | plutil -convert xml1 -o "$local_dir/AAA/hotkey/prefs.plist" -
 touch "$local_dir/AAA/.seeded"
@@ -18,7 +18,7 @@ printf '#!/bin/bash\necho "open $*" >> "%s/calls"\n' "$tmp" > "$tmp/bin/open"
 printf '#!/bin/bash\n[[ -f "%s/running" ]]\n' "$tmp" > "$tmp/bin/pgrep"
 printf '#!/bin/bash\necho "pkill $*" >> "%s/calls"\n' "$tmp" > "$tmp/bin/pkill"
 chmod +x "$tmp/bin/"*
-export PATH="$tmp/bin:$PATH" ALFRED_SUPPORT="$tmp/support"
+export PATH="$tmp/bin:$PATH" ALFRED_SUPPORT="$tmp/support" ALFRED_APPLICATIONS="$tmp/apps"
 pointer="$tmp/support/prefs.json"
 
 fail=0
@@ -56,6 +56,23 @@ seed >/dev/null
 check "$repo/Alfred.alfredpreferences" "$(plutil -extract current raw "$pointer")" "repointed when moved away"
 check "BBB" "$(plutil -extract localhash raw "$pointer")" "localhash kept"
 check "262144" "$(mod BBB)" "repoint leaves local settings alone"
+
+mkdir "$tmp/apps/TypeWhisper.app"
+touch "$tmp/running"
+out="$(seed)"
+check "osascript -e quit app \"Alfred 5\";open -a Alfred 5;" "$(calls)" "new app: Alfred relaunched to list it"
+[[ $out == *"relaunched for new apps"* ]] && check y y "new app: says why it relaunched" || check y n "new app: says why it relaunched"
+touch "$tmp/running"
+seed >/dev/null
+check "" "$(calls)" "same apps: Alfred left alone"
+
+rm -f "$tmp/running"
+mkdir "$tmp/apps/Zed.app"
+seed >/dev/null
+check "" "$(calls)" "new app, Alfred not running: not launched"
+touch "$tmp/running"
+seed >/dev/null
+check "" "$(calls)" "app seen while Alfred was down: no relaunch later"
 
 rm -f "$local_dir/AAA/.seeded" "$local_dir/BBB/.seeded"
 plutil -replace localhash -string CCC "$pointer"

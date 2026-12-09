@@ -98,6 +98,9 @@ in {
     };
     screencapture.location = "~/Downloads";
 
+    # Fn alone belongs to TypeWhisper (push to talk); emoji stay on Fn+E and Ctrl+Cmd+Space.
+    hitoolbox.AppleFnUsageType = "Do Nothing";
+
     # Hide date/time - we use Stats' date/time instead
     menuExtraClock = {
       IsAnalog = true;
