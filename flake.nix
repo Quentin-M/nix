@@ -27,18 +27,10 @@
   };
 
   outputs = inputs: let
-    # Our packages, one dir each under pkgs/. paddock's sandboxes apply this same overlay to their own nixpkgs through a `# input` line in their devenv.nix.
-    overlay = final: prev:
-      prev.lib.packagesFromDirectoryRecursive {
-        inherit (final) callPackage;
-        directory = ./pkgs;
-      };
-
     pkgsFor = system:
       import inputs.nixpkgs {
         inherit system;
         overlays = [
-          overlay
           inputs.herdr.overlays.default
           # macOS 27 dyld rejects nixpkgs' libffi-trampolines.dylib ("seg_count exceeds number of
           # segments"), so cachix aborts on its first ffi closure. Apple's /usr/lib/libffi.dylib loads.
@@ -113,8 +105,6 @@
           ];
       };
   in {
-    overlays.default = overlay;
-
     # Keyed by user, dots as dashes: darwin-rebuild's #attr takes neither dots nor quotes.
     darwinConfigurations = {
       mentalow = darwin {
