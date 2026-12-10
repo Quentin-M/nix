@@ -124,7 +124,7 @@
   ];
 in
   with pkgs; {
-    imports = [../conf/swarm.nix];
+    imports = [../conf/paddock.nix];
 
     # Home-manager
     programs.home-manager.enable = true;
