@@ -4,6 +4,7 @@
       "multiplex-term/tap"
       "typewhisper/tap"
       "fif7y/tap"
+      "beamivalice/tap"
       {
         name = "involvex/youtube-music-cli";
         clone_target = "https://github.com/involvex/youtube-music-cli.git";
@@ -13,6 +14,7 @@
       "multiplex-term/tap/mpx" # binds this machine to the Multiplex app
       "mpv" # playback for the YouTube Music TUIs (ytm-player loads libmpv from /opt/homebrew/lib)
       "involvex/youtube-music-cli/youtube-music-cli" # ymc, YouTube Music TUI
+      "beamivalice/tap/sushi" # local model server, the omp `sushi` provider (`paddock serve`)
     ];
     casks = [
       "brave-browser"
