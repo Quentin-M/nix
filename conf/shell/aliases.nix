@@ -4,9 +4,9 @@
 }:
 let
   common = {
-    paddock = "${workspace}/tools/paddock/src/paddock.sh"; # sandboxed claude; --omp picks omp
+    paddock = "${workspace}/tools/paddock/src/paddock.sh"; # omp; --claude picks Claude Code
     # Every agent starts through paddock; `command claude` (or `\claude`) reaches the bare binary.
-    claude = "paddock";
+    claude = "paddock --claude";
     omp = "paddock --omp";
     ls = "eza";
     cd = "z";
