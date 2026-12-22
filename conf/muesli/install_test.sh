@@ -82,8 +82,12 @@ after="$(stat -f %Fm "$tmp/cache/src/scripts/build_native_app.sh" 2>/dev/null ||
 check "$before" "$after" "unchanged sources keep their mtime"
 [[ -f $tmp/cache/src/scripts/compiled.o ]] && check y y "build products survive the update" || check y n "build products survive the update"
 
+up commit -q --amend -m "same files"
+check 0 "$(run)" "rewritten commit, same files"
+check "" "$(cat "$tmp/calls")" "same files under a new commit: nothing to do"
+
 touch "$tmp/running"
-up commit -q --allow-empty -m three
+echo three > "$src/new.txt" && up commit -qam three
 check 1 "$(FAIL_BUILD=1 run)" "build failure fails"
 grep -q "boom" "$tmp/out" && check y y "build failure shows the log tail" || check y n "build failure shows the log tail"
 [[ -d $MUESLI_APP && -f $tmp/running ]] && check y y "build failure keeps the old app running" || check y n "build failure keeps the old app running"

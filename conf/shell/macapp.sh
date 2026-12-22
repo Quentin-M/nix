@@ -1,6 +1,6 @@
 # Sourced by the installers `make apps` runs: an app built from the tip of a fork's branch, signed with
-# this Mac's code-signing identity and swapped into /Applications, only when the fork or the identity
-# changed. The checkout stays in the cache, so an update recompiles what changed.
+# this Mac's code-signing identity and swapped into /Applications, only when the fork's files or the
+# identity changed. The checkout stays in the cache, so an update recompiles what changed.
 # A stable identity keeps the app's permissions across rebuilds; with none, the app is signed ad hoc
 # and asks again each update.
 # The installer sets app, repo, branch, fork, dst, cache and defines
@@ -34,7 +34,8 @@ macapp_install() {
     echo "$name: no code-signing identity in the keychain, signing ad hoc (permissions reset on each update)" >&2
   }
 
-  want="$rev $identity"
+  # The files, not the commit: a rebase of the fork that changes no file is not an update.
+  want="$(git -C "$work" rev-parse "HEAD^{tree}") $identity"
   if [[ -d $dst && -f $state && $(<"$state") == "$want" ]]; then
     echo "$name: $fork ${rev:0:7} is installed, nothing to do"
     return
