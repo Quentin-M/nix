@@ -59,7 +59,7 @@ check 0 "$(run)" "first install"
 check "build release" "$(grep '^build' "$tmp/calls")" "runs the fork's release build"
 check "LOCALVQE_REPO=$tmp/cache/LocalVQE;MUESLI_BUILD_LOCALVQE=1;MUESLI_INSTALL_DIR=$tmp/cache/out;MUESLI_REQUIRE_LOCALVQE=1;MUESLI_SKIP_SIGN=1;MUESLI_SPARKLE_FEED_URL=;" \
   "$(tr '\n' ';' < "$tmp/calls.env")" "builds unsigned, with LocalVQE, without a Sparkle feed"
-check "Developer ID Application: Someone (Y)" "$(sed -n '/^codesign/{s/.*--sign \(.*\) \/.*/\1/p;q;}' "$tmp/calls")" "prefers Developer ID over Apple Development"
+check BBB "$(sed -n '/^codesign/{s/.*--sign \(.*\) \/.*/\1/p;q;}' "$tmp/calls")" "prefers Developer ID over Apple Development"
 order="$(signed)"
 check "Frameworks/Sparkle.framework;Frameworks/Sparkle.framework/Versions/B/Autoupdate;Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc;Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer;Frameworks/libggml.dylib;MacOS/muesli-cli;APP;" \
   "$(tr ';' '\n' <<<"$order" | grep -v '^APP$' | grep . | sort | tr '\n' ';')APP;" "signs every nested Mach-O and bundle, skips scripts and resource bundles"
@@ -72,6 +72,10 @@ check "sync muesli" "$(cat "$tmp/seeds")" "syncs the repo settings before the fi
 
 check 0 "$(run)" "second run"
 check "" "$(cat "$tmp/calls")" "unchanged fork and identity: nothing to do"
+
+sed -i.bak s/BBB/CCC/ "$tmp/identities"
+check 0 "$(run)" "renewed certificate, same name"
+grep -q -- "--sign CCC " "$tmp/calls" && check y y "signs again with the renewed certificate" || check y n "signs again with the renewed certificate"
 
 touch "$tmp/cache/src/scripts/compiled.o"
 before="$(stat -f %Fm "$tmp/cache/src/scripts/build_native_app.sh" 2>/dev/null || stat -c %.Y "$tmp/cache/src/scripts/build_native_app.sh")"

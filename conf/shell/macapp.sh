@@ -26,13 +26,19 @@ macapp_install() {
   rev="$(git -C "$work" rev-parse HEAD)"
 
   identities="$(security find-identity -v -p codesigning)"
-  identity="$(awk -F'"' '/"Developer ID Application: /{print $2; exit}' <<<"$identities")"
-  [[ -n $identity ]] || identity="$(awk -F'"' '/"Apple Development: /{print $2; exit}' <<<"$identities")"
-  [[ -n $identity ]] || identity="$(awk -F'"' '/"/{print $2; exit}' <<<"$identities")"
-  [[ -n $identity ]] || {
-    identity=-
+  local kind line=
+  for kind in '"Developer ID Application: ' '"Apple Development: ' '"'; do
+    line="$(grep -m1 -F "$kind" <<<"$identities" || true)"
+    [[ -z $line ]] || break
+  done
+  # By fingerprint: a renewed certificate keeps its name.
+  identity=- signer="ad hoc"
+  if [[ -n $line ]]; then
+    identity="$(awk '{print $2}' <<<"$line")"
+    signer="$(awk -F'"' '{print $2}' <<<"$line")"
+  else
     echo "$name: no code-signing identity in the keychain, signing ad hoc (permissions reset on each update)" >&2
-  }
+  fi
 
   # The files, not the commit: a rebase of the fork that changes no file is not an update.
   want="$(git -C "$work" rev-parse "HEAD^{tree}") $identity"
@@ -86,7 +92,7 @@ macapp_install() {
   rm -rf "$out"
   mkdir -p "$(dirname "$state")"
   echo "$want" >"$state"
-  echo "$name: installed $fork ${rev:0:7}, signed by $identity"
+  echo "$name: installed $fork ${rev:0:7}, signed by $signer"
   if $was_running; then /usr/bin/open -a "$dst"; fi
 }
 
