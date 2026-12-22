@@ -479,10 +479,22 @@
   "magnificationStyle": "scale",
   "menuBarCommandUsage": {
     "com.1password.1password": [
-      "{\"count\":1,\"menuTitle\":\"File\",\"title\":\"Close\"}"
+      {
+        "$json": {
+          "count": 1,
+          "menuTitle": "File",
+          "title": "Close"
+        }
+      }
     ],
     "com.apple.systempreferences": [
-      "{\"count\":1,\"menuTitle\":\"System Settings\",\"title\":\"Quit System Settings\"}"
+      {
+        "$json": {
+          "count": 1,
+          "menuTitle": "System Settings",
+          "title": "Quit System Settings"
+        }
+      }
     ]
   },
   "nativeDockDisabled": true,
@@ -491,6 +503,7 @@
   "restoreNativeDockOnQuit": true,
   "runningAppIndicatorStyle": "card",
   "runningAppsExcludedProfileIds": [],
+  "settingsPreviewsDockAppearance": false,
   "showDockEndTrash": false,
   "showProfileButton": false,
   "showRunningApps": true,

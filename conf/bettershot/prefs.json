@@ -9,7 +9,7 @@
   "annotationStylePreset": {
     "$data": {
       "redactionDensity": 0.55,
-      "selectedToolRawValue": "freehand",
+      "selectedToolRawValue": "line",
       "strokeWidth": 4,
       "swatchID": "red",
       "textAlignmentRawValue": 0,

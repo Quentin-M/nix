@@ -6,13 +6,10 @@ DockDoor Pro replaces the macOS Dock. It has no iCloud sync, so this folder carr
   file; pick the profile for the machine inside DockDoor.
 - `icons/` - custom dock icons, referenced as `@ICONS@/<uuid>.png`.
 
-`make nix` seeds them once per Mac. After that, sync by hand:
-
-- `appsync backup` - copy the live settings into the repo, then commit.
-- `appsync restore` - quit DockDoor Pro, apply the repo settings, relaunch.
+`make nix` syncs them (`appsync`, see the root README).
 
 The license token, updater state, window frames, onboarding state, file-tray bookmarks and the
-profile picked per display stay on each Mac (`device_keys` in `../shell/plistsync.py`). Grant
+profile picked per display stay on each Mac (`../shell/appsync.py`). Grant
 Accessibility and Screen Recording once per Mac.
 
 `nas-folder.swift` draws an SF Symbol embossed on the macOS folder icon, like Downloads:

@@ -8,18 +8,15 @@ dial. Everything here applies with `make nix`.
 | Wave Link + Hammerspoon casks | `conf/pkgs/homebrew.nix` | `/Applications` |
 | websocat (Hammerspoon → Wave Link) | `src/home.nix` packages | `/etc/profiles/per-user/$USER/bin/websocat` |
 | Wave Link config (mixes, routing, effect state) | `conf/wavelink/config.json` | `~/Library/Application Support/com.elgato.WaveLink3/config.json` |
-| Sync script | `conf/wavelink/wavelink.sh`, run by `appsync` | `~/.local/bin/appsync` |
+| Sync script | `conf/shell/appsync.py` | `~/.local/bin/appsync` |
 | Dial/mute mapping | `conf/hammerspoon/init.lua` | `~/.hammerspoon` (out-of-store symlink) |
 | Plugins (Marketplace, not in git) | the table below | `~/Library/Audio/Plug-Ins/Components/` |
 
 ## Config sync
 
 `config.json` holds every mix, channel, route and effect setting (plugin state is embedded). It is
-a copy, not a symlink: Wave Link rewrites it atomically, a new inode on each save. `make nix` seeds
-it on a Mac that has no Wave Link config yet; after that, sync by hand:
-
-- `appsync backup` - copy the live config into the repo, then commit.
-- `appsync restore` - quit Wave Link, copy the repo config over the live one, relaunch.
+a copy, not a symlink: Wave Link rewrites it atomically, a new inode on each save. `make nix`
+syncs it (`appsync`, see the root README), matching mixes and channels by id.
 
 The mic channel is bound to the Scarlett 6i6 (serial 00079550). On a Mac with other hardware,
 re-add the mic channel and its effects.

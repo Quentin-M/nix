@@ -1,0 +1,95 @@
+{
+  "app.fif7y.Pelmet.settings.v1": {
+    "$data": {
+      "alwaysHiddenHotkey": {
+        "display": "⌃⌥⌘,",
+        "keyCode": 43,
+        "modifiers": 6400
+      },
+      "autoRehide": true,
+      "barRightClickMenu": true,
+      "betaUpdates": false,
+      "chevronMenu": {
+        "hidden": [
+          "checkForUpdates",
+          "editMenuBar"
+        ],
+        "order": [
+          "search",
+          "settings",
+          "separator",
+          "toggle",
+          "showAll",
+          "separator",
+          "animation",
+          "revealTarget",
+          "checkForUpdates",
+          "editMenuBar",
+          "separator",
+          "quit"
+        ]
+      },
+      "displayTemplate": "collapse",
+      "extraItems": [],
+      "hiddenIconsIn": "panel",
+      "hideSystemExtras": true,
+      "hotkey": {
+        "display": "⌥⌘,",
+        "keyCode": 43,
+        "modifiers": 2304
+      },
+      "notificationCenterHotkey": {
+        "display": "⌥⌘N",
+        "keyCode": 45,
+        "modifiers": 2304
+      },
+      "notifyOnUpdates": true,
+      "panel": {
+        "alwaysHidden": "folded",
+        "alwaysHiddenFold": "tile",
+        "alwaysHiddenOpen": false,
+        "centersOnClick": false,
+        "separatorsBreakRows": false,
+        "showsClosedApps": false,
+        "showsNames": false,
+        "showsSettingsButton": false
+      },
+      "rehideDelay": 5,
+      "rehideOnClickElsewhere": true,
+      "revealAnimation": "smooth",
+      "revealTriggers": {
+        "clickEnabled": true,
+        "doubleClickForAlwaysHidden": true,
+        "hoverDelay": 0.1,
+        "hoverEnabled": false,
+        "middleClick": "nothing"
+      },
+      "searchHotkey": {
+        "display": "⌥⌘K",
+        "keyCode": 40,
+        "modifiers": 2304
+      },
+      "separators": [],
+      "settingsHotkey": {
+        "display": "⇧⌥⌘,",
+        "keyCode": 43,
+        "modifiers": 2816
+      },
+      "showLiveActivities": true,
+      "showMediaControls": false,
+      "showRules": {
+        "batteryCondition": "onBattery",
+        "batteryOn": false,
+        "wifiHotspot": false,
+        "wifiOn": false
+      },
+      "showSectionDivider": false,
+      "showStatusItem": true,
+      "statusIconStyle": "chevron"
+    }
+  },
+  "pelmet.migratedFocusKeepsBar032": true,
+  "pelmet.migratedHoverDelay01": true,
+  "pelmet.migratedShowRuleMeaning": true,
+  "pelmet.seen.panelTab": true
+}

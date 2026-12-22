@@ -1,935 +1,874 @@
 {
-  "apps" : [
+  "apps": [
     {
-      "bundleURL" : "file:\/\/\/Applications\/Google%20Chrome.app\/",
-      "id" : "com.google.Chrome",
-      "name" : "Google Chrome"
+      "bundleURL": "file:///Applications/Brave%20Browser.app/",
+      "id": "com.brave.Browser",
+      "name": "Brave Browser"
     },
     {
-      "id" : "com.elgato.wavelink.system-audio",
-      "name" : "System Audio"
+      "id": "com.elgato.wavelink.system-audio",
+      "name": "System Audio"
     },
     {
-      "bundleURL" : "file:\/\/\/Applications\/Slack.app\/",
-      "id" : "com.tinyspeck.slackmacgap",
-      "name" : "Slack"
+      "bundleURL": "file:///Applications/Google%20Chrome.app/",
+      "id": "com.google.Chrome",
+      "name": "Google Chrome"
     },
     {
-      "bundleURL" : "file:\/\/\/Applications\/Brave%20Browser.app\/",
-      "id" : "com.brave.Browser",
-      "name" : "Brave Browser"
+      "bundleURL": "file:///Applications/Slack.app/",
+      "id": "com.tinyspeck.slackmacgap",
+      "name": "Slack"
     }
   ],
-  "channelToMix" : [
+  "channelToMix": [
     {
-      "channelID" : "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
-      "fxSelect" : 3,
-      "id" : "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1 - 35982672-036F-4D62-A3CA-F35E6B5BFA4B",
-      "mixID" : "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "0E5650E1-E2D6-4016-9541-EDAD945F8B49",
+      "fxSelect": 3,
+      "id": "0E5650E1-E2D6-4016-9541-EDAD945F8B49 - F624D679-F33F-4128-B817-F667DFC66E60",
+      "mixID": "F624D679-F33F-4128-B817-F667DFC66E60",
+      "mute": false,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "58775766-A059-429E-B4C9-FCE4A2096712",
-      "fxSelect" : 3,
-      "id" : "58775766-A059-429E-B4C9-FCE4A2096712 - F624D679-F33F-4128-B817-F667DFC66E60",
-      "mixID" : "F624D679-F33F-4128-B817-F667DFC66E60",
-      "mute" : true,
-      "volume" : {
-        "range" : [
+      "channelID": "50FB5CD0-F73E-4439-821C-6CE193C1049E",
+      "fxSelect": 3,
+      "id": "50FB5CD0-F73E-4439-821C-6CE193C1049E - F624D679-F33F-4128-B817-F667DFC66E60",
+      "mixID": "F624D679-F33F-4128-B817-F667DFC66E60",
+      "mute": false,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
-      "fxSelect" : 3,
-      "id" : "C35ED9F2-C6B6-4E3B-9A72-43328887C04E - C4ECD778-038F-4402-94F3-7E10EDDC87CB",
-      "mixID" : "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "58775766-A059-429E-B4C9-FCE4A2096712",
+      "fxSelect": 3,
+      "id": "58775766-A059-429E-B4C9-FCE4A2096712 - 1B9F2CED-EF53-4384-8135-767444E270D0",
+      "mixID": "1B9F2CED-EF53-4384-8135-767444E270D0",
+      "mute": false,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
-      "fxSelect" : 3,
-      "id" : "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1 - 1B9F2CED-EF53-4384-8135-767444E270D0",
-      "mixID" : "1B9F2CED-EF53-4384-8135-767444E270D0",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "58775766-A059-429E-B4C9-FCE4A2096712",
+      "fxSelect": 3,
+      "id": "58775766-A059-429E-B4C9-FCE4A2096712 - 35982672-036F-4D62-A3CA-F35E6B5BFA4B",
+      "mixID": "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
-      "fxSelect" : 3,
-      "id" : "650238CA-F4FA-4589-AFD5-8701AF59A2C2 - 1B9F2CED-EF53-4384-8135-767444E270D0",
-      "mixID" : "1B9F2CED-EF53-4384-8135-767444E270D0",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "58775766-A059-429E-B4C9-FCE4A2096712",
+      "fxSelect": 3,
+      "id": "58775766-A059-429E-B4C9-FCE4A2096712 - C4ECD778-038F-4402-94F3-7E10EDDC87CB",
+      "mixID": "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
-      "fxSelect" : 3,
-      "id" : "650238CA-F4FA-4589-AFD5-8701AF59A2C2 - 35982672-036F-4D62-A3CA-F35E6B5BFA4B",
-      "mixID" : "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "58775766-A059-429E-B4C9-FCE4A2096712",
+      "fxSelect": 3,
+      "id": "58775766-A059-429E-B4C9-FCE4A2096712 - F624D679-F33F-4128-B817-F667DFC66E60",
+      "mixID": "F624D679-F33F-4128-B817-F667DFC66E60",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
-      "fxSelect" : 3,
-      "id" : "650238CA-F4FA-4589-AFD5-8701AF59A2C2 - C4ECD778-038F-4402-94F3-7E10EDDC87CB",
-      "mixID" : "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
+      "fxSelect": 3,
+      "id": "650238CA-F4FA-4589-AFD5-8701AF59A2C2 - 1B9F2CED-EF53-4384-8135-767444E270D0",
+      "mixID": "1B9F2CED-EF53-4384-8135-767444E270D0",
+      "mute": false,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "58775766-A059-429E-B4C9-FCE4A2096712",
-      "fxSelect" : 3,
-      "id" : "58775766-A059-429E-B4C9-FCE4A2096712 - 1B9F2CED-EF53-4384-8135-767444E270D0",
-      "mixID" : "1B9F2CED-EF53-4384-8135-767444E270D0",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
+      "fxSelect": 3,
+      "id": "650238CA-F4FA-4589-AFD5-8701AF59A2C2 - 35982672-036F-4D62-A3CA-F35E6B5BFA4B",
+      "mixID": "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
-      "fxSelect" : 3,
-      "id" : "650238CA-F4FA-4589-AFD5-8701AF59A2C2 - F624D679-F33F-4128-B817-F667DFC66E60",
-      "mixID" : "F624D679-F33F-4128-B817-F667DFC66E60",
-      "mute" : true,
-      "volume" : {
-        "range" : [
+      "channelID": "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
+      "fxSelect": 3,
+      "id": "650238CA-F4FA-4589-AFD5-8701AF59A2C2 - C4ECD778-038F-4402-94F3-7E10EDDC87CB",
+      "mixID": "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "0E5650E1-E2D6-4016-9541-EDAD945F8B49",
-      "fxSelect" : 3,
-      "id" : "0E5650E1-E2D6-4016-9541-EDAD945F8B49 - F624D679-F33F-4128-B817-F667DFC66E60",
-      "mixID" : "F624D679-F33F-4128-B817-F667DFC66E60",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
+      "fxSelect": 3,
+      "id": "650238CA-F4FA-4589-AFD5-8701AF59A2C2 - F624D679-F33F-4128-B817-F667DFC66E60",
+      "mixID": "F624D679-F33F-4128-B817-F667DFC66E60",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
-      "fxSelect" : 3,
-      "id" : "C35ED9F2-C6B6-4E3B-9A72-43328887C04E - 35982672-036F-4D62-A3CA-F35E6B5BFA4B",
-      "mixID" : "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
+      "fxSelect": 3,
+      "id": "C35ED9F2-C6B6-4E3B-9A72-43328887C04E - 1B9F2CED-EF53-4384-8135-767444E270D0",
+      "mixID": "1B9F2CED-EF53-4384-8135-767444E270D0",
+      "mute": false,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "58775766-A059-429E-B4C9-FCE4A2096712",
-      "fxSelect" : 3,
-      "id" : "58775766-A059-429E-B4C9-FCE4A2096712 - C4ECD778-038F-4402-94F3-7E10EDDC87CB",
-      "mixID" : "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
+      "fxSelect": 3,
+      "id": "C35ED9F2-C6B6-4E3B-9A72-43328887C04E - 35982672-036F-4D62-A3CA-F35E6B5BFA4B",
+      "mixID": "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
-      "fxSelect" : 3,
-      "id" : "C35ED9F2-C6B6-4E3B-9A72-43328887C04E - 1B9F2CED-EF53-4384-8135-767444E270D0",
-      "mixID" : "1B9F2CED-EF53-4384-8135-767444E270D0",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
+      "fxSelect": 3,
+      "id": "C35ED9F2-C6B6-4E3B-9A72-43328887C04E - C4ECD778-038F-4402-94F3-7E10EDDC87CB",
+      "mixID": "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
-      "fxSelect" : 3,
-      "id" : "C35ED9F2-C6B6-4E3B-9A72-43328887C04E - F624D679-F33F-4128-B817-F667DFC66E60",
-      "mixID" : "F624D679-F33F-4128-B817-F667DFC66E60",
-      "mute" : true,
-      "volume" : {
-        "range" : [
+      "channelID": "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
+      "fxSelect": 3,
+      "id": "C35ED9F2-C6B6-4E3B-9A72-43328887C04E - F624D679-F33F-4128-B817-F667DFC66E60",
+      "mixID": "F624D679-F33F-4128-B817-F667DFC66E60",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "58775766-A059-429E-B4C9-FCE4A2096712",
-      "fxSelect" : 3,
-      "id" : "58775766-A059-429E-B4C9-FCE4A2096712 - 35982672-036F-4D62-A3CA-F35E6B5BFA4B",
-      "mixID" : "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
+      "fxSelect": 3,
+      "id": "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1 - 1B9F2CED-EF53-4384-8135-767444E270D0",
+      "mixID": "1B9F2CED-EF53-4384-8135-767444E270D0",
+      "mute": false,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
-      "fxSelect" : 3,
-      "id" : "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1 - F624D679-F33F-4128-B817-F667DFC66E60",
-      "mixID" : "F624D679-F33F-4128-B817-F667DFC66E60",
-      "mute" : true,
-      "volume" : {
-        "range" : [
+      "channelID": "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
+      "fxSelect": 3,
+      "id": "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1 - 35982672-036F-4D62-A3CA-F35E6B5BFA4B",
+      "mixID": "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
-      "fxSelect" : 3,
-      "id" : "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1 - C4ECD778-038F-4402-94F3-7E10EDDC87CB",
-      "mixID" : "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
-      "mute" : false,
-      "volume" : {
-        "range" : [
+      "channelID": "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
+      "fxSelect": 3,
+      "id": "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1 - C4ECD778-038F-4402-94F3-7E10EDDC87CB",
+      "mixID": "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "channelID" : "50FB5CD0-F73E-4439-821C-6CE193C1049E",
-      "fxSelect" : 3,
-      "id" : "50FB5CD0-F73E-4439-821C-6CE193C1049E - F624D679-F33F-4128-B817-F667DFC66E60",
-      "mixID" : "F624D679-F33F-4128-B817-F667DFC66E60",
-      "mute" : true,
-      "volume" : {
-        "range" : [
+      "channelID": "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
+      "fxSelect": 3,
+      "id": "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1 - F624D679-F33F-4128-B817-F667DFC66E60",
+      "mixID": "F624D679-F33F-4128-B817-F667DFC66E60",
+      "mute": true,
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     }
   ],
-  "channels" : [
+  "channels": [
     {
-      "bus" : 4,
-      "duckedBy" : [
-
-      ],
-      "effectRack" : {
-        "effects" : [
-
-        ],
-        "enabled" : true
+      "bus": 4,
+      "duckedBy": [],
+      "effectRack": {
+        "effects": [],
+        "enabled": true
       },
-      "id" : "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
-      "mute" : false,
-      "name" : "Brave Browser",
-      "source" : {
-        "applications" : [
+      "id": "E1FC2A2E-DC6B-4458-8C2A-97E09D10BCF1",
+      "mute": false,
+      "name": "Brave Browser",
+      "source": {
+        "applications": [
           "com.brave.Browser"
         ],
-        "type" : "applications"
+        "type": "applications"
       },
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "bus" : 1,
-      "duckedBy" : [
-
-      ],
-      "effectRack" : {
-        "effects" : [
-
-        ],
-        "enabled" : true
+      "bus": 1,
+      "duckedBy": [],
+      "effectRack": {
+        "effects": [],
+        "enabled": true
       },
-      "id" : "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
-      "mute" : false,
-      "name" : "Google Chrome",
-      "source" : {
-        "applications" : [
+      "id": "C35ED9F2-C6B6-4E3B-9A72-43328887C04E",
+      "mute": false,
+      "name": "Google Chrome",
+      "source": {
+        "applications": [
           "com.google.Chrome"
         ],
-        "type" : "applications"
+        "type": "applications"
       },
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "bus" : 0,
-      "duckedBy" : [
-
-      ],
-      "effectRack" : {
-        "effects" : [
-
-        ],
-        "enabled" : true
+      "bus": 0,
+      "duckedBy": [],
+      "effectRack": {
+        "effects": [],
+        "enabled": true
       },
-      "id" : "58775766-A059-429E-B4C9-FCE4A2096712",
-      "mute" : true,
-      "name" : "Slack",
-      "source" : {
-        "applications" : [
+      "id": "58775766-A059-429E-B4C9-FCE4A2096712",
+      "mute": false,
+      "name": "Slack",
+      "source": {
+        "applications": [
           "com.tinyspeck.slackmacgap"
         ],
-        "type" : "applications"
+        "type": "applications"
       },
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "bus" : 2,
-      "duckedBy" : [
-
-      ],
-      "effectRack" : {
-        "effects" : [
-
-        ],
-        "enabled" : true
+      "bus": 2,
+      "duckedBy": [],
+      "effectRack": {
+        "effects": [],
+        "enabled": true
       },
-      "id" : "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
-      "mute" : false,
-      "name" : "All audio",
-      "source" : {
-        "applications" : [
+      "id": "650238CA-F4FA-4589-AFD5-8701AF59A2C2",
+      "mute": false,
+      "name": "All audio",
+      "source": {
+        "applications": [
           "com.elgato.wavelink.system-audio"
         ],
-        "type" : "applications"
+        "type": "applications"
       },
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "bus" : 3,
-      "duckedBy" : [
-
-      ],
-      "effectRack" : {
-        "effects" : [
+      "bus": 3,
+      "duckedBy": [],
+      "effectRack": {
+        "effects": [
           {
-            "bypass" : false,
-            "description" : {
-              "manufacturer" : 1298884206,
-              "subType" : 1299071858,
-              "type" : 1635083896
+            "bypass": false,
+            "description": {
+              "manufacturer": 1298884206,
+              "subType": 1299071858,
+              "type": 1635083896
             },
-            "effectState" : "YnBsaXN0MDDYAQIDBAUGBwgJCgsMFBUWF1R0eXBlXG1hbnVmYWN0dXJlcl8QD2p1Y2VQbHVnaW5TdGF0ZVxlbGVtZW50LW5hbWVXdmVyc2lvblRuYW1lVGRhdGFXc3VidHlwZRJhdWZ4Ek1rZm5PEORWQzIh2wAAADw\/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+IDxQYXJhbWV0ZXJzPjxQQVJBTSBpZD0icGhhc2VfaW52ZXJ0IiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJzb3VyY2Vfc2VsZWN0IiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJzd2FwIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJ0cmltIiB2YWx1ZT0iLTIuNjgyMjA5MDE0ODkyNTc4ZS03Ii8+PC9QYXJhbWV0ZXJzPgDSDQ4PElExUTLREBFRMFVJbnB1dNEQE1ZPdXRwdXQQAFhVbnRpdGxlZE8QLAAAAAAAAAAAAAAABAA2EZMAAAAAADZ0Ij8AAAAN2YWgAAAAAFvrgxoAAAAAEk1uQ3IACAAZAB4AKwA9AEoAUgBXAFwAZABpAG4BVQFaAVwBXgFhAWMBaQFsAXMBdQF+Aa0AAAAAAAACAQAAAAAAAAAYAAAAAAAAAAAAAAAAAAABsg==",
-            "id" : "24F3FEEF-93A0-4EF0-B242-A85626BEE0A6",
-            "name" : "MONOCORE"
+            "effectState": "YnBsaXN0MDDYAQIDBAUGBwgJERITFBUWF1xlbGVtZW50LW5hbWVUZGF0YVdzdWJ0eXBlVG5hbWVfEA9qdWNlUGx1Z2luU3RhdGVUdHlwZVxtYW51ZmFjdHVyZXJXdmVyc2lvbtIKCwwPUTFRMtENDlEwVUlucHV00Q0QVk91dHB1dE8QLAAAAAAAAAAAAAAABAA2EZMAAAAAADZ0Ij8AAAAN2YWgAAAAAFvrgxoAAAAAEk1uQ3JYVW50aXRsZWRPEORWQzIh2wAAADw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+IDxQYXJhbWV0ZXJzPjxQQVJBTSBpZD0icGhhc2VfaW52ZXJ0IiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJzb3VyY2Vfc2VsZWN0IiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJzd2FwIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJ0cmltIiB2YWx1ZT0iLTIuNjgyMjA5MDE0ODkyNTc4ZS03Ii8+PC9QYXJhbWV0ZXJzPgASYXVmeBJNa2ZuEAAACAAZACYAKwAzADgASgBPAFwAZABpAGsAbQBwAHIAeAB7AIIAsQC2AL8BpgGrAbAAAAAAAAACAQAAAAAAAAAYAAAAAAAAAAAAAAAAAAABsg==",
+            "id": "24F3FEEF-93A0-4EF0-B242-A85626BEE0A6",
+            "name": "MONOCORE"
           },
           {
-            "bypass" : false,
-            "description" : {
-              "manufacturer" : 1298230901,
-              "subType" : 1198876528,
-              "type" : 1635083896
+            "bypass": false,
+            "description": {
+              "manufacturer": 1298230901,
+              "subType": 1198876528,
+              "type": 1635083896
             },
-            "effectState" : "YnBsaXN0MDDYAQIDBAUGBwgJCgsTFBUWF1R0eXBlV3N1YnR5cGVcZWxlbWVudC1uYW1lXG1hbnVmYWN0dXJlclRkYXRhV3ZlcnNpb25UbmFtZV8QD2p1Y2VQbHVnaW5TdGF0ZRJhdWZ4Ekd1Z3DSDA0OEVExUTLRDxBRMFVJbnB1dNEPElZPdXRwdXQSTWFudU8QJAAAAAAAAAAAAAAAAw4GncA+gAAALhhs6AAAAABFYM\/kP1mZmRAAWFVudGl0bGVkTxC\/VkMyIbYAAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI\/PiA8Uk5OVm9pY2VQYXJhbXM+PFBBUkFNIGlkPSJWQUQgUmVsZWFzZSIgdmFsdWU9IjI1MC4wIi8+PFBBUkFNIGlkPSJWQUQgVGhyZXNob2xkIiB2YWx1ZT0iMC41Ii8+PFBBUkFNIGlkPSJieXBhc3MiIHZhbHVlPSIwLjAiLz48L1JOTlZvaWNlUGFyYW1zPgAACAAZAB4AJgAzAEAARQBNAFIAZABpAG4AcwB1AHcAegB8AIIAhQCMAJEAuAC6AMMAAAAAAAACAQAAAAAAAAAYAAAAAAAAAAAAAAAAAAABhQ==",
-            "id" : "B3CA84F7-425A-41D1-AE48-1251A8D29BB8",
-            "name" : "Elgato Noise Removal",
-            "windowPosition" : "{{1689, 412}, {854, 632}}"
+            "effectState": "YnBsaXN0MDDYAQIDBAUGBwgJERITFBUWF1xlbGVtZW50LW5hbWVcbWFudWZhY3R1cmVyVGRhdGFfEA9qdWNlUGx1Z2luU3RhdGVUbmFtZVR0eXBlV3ZlcnNpb25Xc3VidHlwZdIKCwwPUTFRMtENDlEwVUlucHV00Q0QVk91dHB1dBJNYW51TxAkAAAAAAAAAAAAAAADDgadwD6AAAAuGGzoAAAAAEVgz+Q/WZmZTxC/VkMyIbYAAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk5OVm9pY2VQYXJhbXM+PFBBUkFNIGlkPSJWQUQgUmVsZWFzZSIgdmFsdWU9IjI1MC4wIi8+PFBBUkFNIGlkPSJWQUQgVGhyZXNob2xkIiB2YWx1ZT0iMC41Ii8+PFBBUkFNIGlkPSJieXBhc3MiIHZhbHVlPSIwLjAiLz48L1JOTlZvaWNlUGFyYW1zPgBYVW50aXRsZWQSYXVmeBAAEkd1Z3AACAAZACYAMwA4AEoATwBUAFwAZABpAGsAbQBwAHIAeAB7AIIAhwCuAXABeQF+AYAAAAAAAAACAQAAAAAAAAAYAAAAAAAAAAAAAAAAAAABhQ==",
+            "id": "B3CA84F7-425A-41D1-AE48-1251A8D29BB8",
+            "name": "Elgato Noise Removal",
+            "windowPosition": "{{1689, 412}, {854, 632}}"
           },
           {
-            "bypass" : false,
-            "description" : {
-              "manufacturer" : 1634758764,
-              "subType" : 1851942257,
-              "type" : 1635083896
+            "bypass": false,
+            "description": {
+              "manufacturer": 1634758764,
+              "subType": 1851942257,
+              "type": 1635083896
             },
-            "effectState" : "YnBsaXN0MDDYAQIDBAUGBwgJCgsMDQ4PEFxtYW51ZmFjdHVyZXJeUGFyYW1ldHJpY1R5cGVUbmFtZVR0eXBlV3ZlcnNpb25UZGF0YVdzdWJ0eXBlXW51bWJlck9mQmFuZHMSYXBwbBALWFVudGl0bGVkEmF1ZngQAE8RApQAAAAAAAAAAAAAAFEAAAAAAAAAAAAAA+gAAAAAAAAD6QAAAAAAAAPqAAAAAAAAA+sAAAAAAAAD7AAAAAAAAAPtP4AAAAAAA+4\/gAAAAAAD7z+AAAAAAAPwP4AAAAAAA\/E\/gAAAAAAD8j+AAAAAAAPzP4AAAAAAA\/Q\/gAAAAAAD9T+AAAAAAAP2P4AAAAAAA\/c\/gAAAAAAH0AAAAAAAAAfRAAAAAAAAB9JBAAAAAAAH00AAAAAAAAfUAAAAAAAAB9UAAAAAAAAH1gAAAAAAAAfXAAAAAAAAB9gAAAAAAAAH2QAAAAAAAAfaAAAAAAAAB9sAAAAAAAAH3AAAAAAAAAfdAAAAAAAAB94AAAAAAAAH3wAAAAAAAAu4Q3oAAAAAC7lFegAAAAALukYcQAAAAAu7QvFd9wAAC7xDLmK4AAALvUN7+\/UAAAu+Q7YOcgAAC79EA4jBAAALwEQ+EI0AAAvBRIlR8AAAC8JExmzVAAALw0UPXEYAAAvERU8nRAAAC8VFlaqiAAALxkXYQ\/sAAAvHRhxAAAAAD6DAQAAAAAAPoUAAAAAAAA+iAAAAAAAAD6MAAAAAAAAPpAAAAAAAAA+lAAAAAAAAD6YAAAAAAAAPpwAAAAAAAA+oAAAAAAAAD6kAAAAAAAAPqgAAAAAAAA+rAAAAAAAAD6wAAAAAAAAPrQAAAAAAAA+uAAAAAAAAD68AAAAAAAATiD+AAAAAABOJP8AAAAAAE4o\/AAAAAAATiz8AAAAAABOMPwAAAAAAE40\/AAAAAAATjj8AAAAAABOPPwAAAAAAE5A\/AAAAAAATkT8AAAAAABOSPwAAAAAAE5M\/AAAAAAATlD8AAAAAABOVPwAAAAAAE5Y\/AAAAAAATlz8AAAASbmJlcRAIAAgAGQAmADUAOgA\/AEcATABUAGIAZwBpAHIAdwB5AxEDFgAAAAAAAAIBAAAAAAAAABEAAAAAAAAAAAAAAAAAAAMY",
-            "id" : "1ADE7918-7639-4297-AE62-5EDE2FCDF005",
-            "name" : "NBandEQ"
+            "effectState": "YnBsaXN0MDDYAQIDBAUGBwgJCgsMDQ4PEFxtYW51ZmFjdHVyZXJUbmFtZVRkYXRhVHR5cGVeUGFyYW1ldHJpY1R5cGVdbnVtYmVyT2ZCYW5kc1d2ZXJzaW9uV3N1YnR5cGUSYXBwbFhVbnRpdGxlZE8RApQAAAAAAAAAAAAAAFEAAAAAAAAAAAAAA+gAAAAAAAAD6QAAAAAAAAPqAAAAAAAAA+sAAAAAAAAD7AAAAAAAAAPtP4AAAAAAA+4/gAAAAAAD7z+AAAAAAAPwP4AAAAAAA/E/gAAAAAAD8j+AAAAAAAPzP4AAAAAAA/Q/gAAAAAAD9T+AAAAAAAP2P4AAAAAAA/c/gAAAAAAH0AAAAAAAAAfRAAAAAAAAB9JBAAAAAAAH00AAAAAAAAfUAAAAAAAAB9UAAAAAAAAH1gAAAAAAAAfXAAAAAAAAB9gAAAAAAAAH2QAAAAAAAAfaAAAAAAAAB9sAAAAAAAAH3AAAAAAAAAfdAAAAAAAAB94AAAAAAAAH3wAAAAAAAAu4Q3oAAAAAC7lFegAAAAALukYcQAAAAAu7QvFd9wAAC7xDLmK4AAALvUN7+/UAAAu+Q7YOcgAAC79EA4jBAAALwEQ+EI0AAAvBRIlR8AAAC8JExmzVAAALw0UPXEYAAAvERU8nRAAAC8VFlaqiAAALxkXYQ/sAAAvHRhxAAAAAD6DAQAAAAAAPoUAAAAAAAA+iAAAAAAAAD6MAAAAAAAAPpAAAAAAAAA+lAAAAAAAAD6YAAAAAAAAPpwAAAAAAAA+oAAAAAAAAD6kAAAAAAAAPqgAAAAAAAA+rAAAAAAAAD6wAAAAAAAAPrQAAAAAAAA+uAAAAAAAAD68AAAAAAAATiD+AAAAAABOJP8AAAAAAE4o/AAAAAAATiz8AAAAAABOMPwAAAAAAE40/AAAAAAATjj8AAAAAABOPPwAAAAAAE5A/AAAAAAATkT8AAAAAABOSPwAAAAAAE5M/AAAAAAATlD8AAAAAABOVPwAAAAAAE5Y/AAAAAAATlz8AAAASYXVmeBALEAgQABJuYmVxAAgAGQAmACsAMAA1AEQAUgBaAGIAZwBwAwgDDQMPAxEDEwAAAAAAAAIBAAAAAAAAABEAAAAAAAAAAAAAAAAAAAMY",
+            "id": "1ADE7918-7639-4297-AE62-5EDE2FCDF005",
+            "name": "NBandEQ"
           },
           {
-            "bypass" : false,
-            "description" : {
-              "manufacturer" : 1298230901,
-              "subType" : 1227913834,
-              "type" : 1635083896
+            "bypass": false,
+            "description": {
+              "manufacturer": 1298230901,
+              "subType": 1227913834,
+              "type": 1635083896
             },
-            "effectState" : "YnBsaXN0MDDYAQIDBAUGBwgJCgsMDQ4PF1dzdWJ0eXBlVHR5cGVUZGF0YVRuYW1lXxAPanVjZVBsdWdpblN0YXRlV3ZlcnNpb25cZWxlbWVudC1uYW1lXG1hbnVmYWN0dXJlchJJMHpqEmF1ZnhPEEQAAAAAAAAAAAAAAAcAMEt\/AAAAAAZ0UAs+lpaXFH\/veD+AAAAj4eRrP4AAACwe7kg\/YmI1Lhhs6AAAAABBASgHPtKkFFhVbnRpdGxlZE8RAZpWQzIhkQEAADw\/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+IDxjb21wcmVzc29yUGFyYW1zPjxQQVJBTSBpZD0iYXR0YWNrIiB2YWx1ZT0iMTAuMDE4NTAxMjgxNzM4MjgiLz48UEFSQU0gaWQ9ImF1dG9tYWtldXAiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9ImJ5cGFzcyIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iZ2FpbiIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0icmF0aW8iIHZhbHVlPSIzLjAyOTk5OTk3MTM4OTc3MSIvPjxQQVJBTSBpZD0icmVsZWFzZSIgdmFsdWU9Ijk5Ljg0OTg4NDAzMzIwMzEyIi8+PFBBUkFNIGlkPSJ0aHJlc2hvbGQiIHZhbHVlPSItMTMuNjgwMDAxMjU4ODUwMSIvPjxlZGl0b3JTZXR0aW5ncyBzaG91bGRMb2FkVHV0b3JpYWw9IjAiLz48L2NvbXByZXNzb3JQYXJhbXM+ABAA0hAREhVRMVEy0RMUUTBVSW5wdXTRExZWT3V0cHV0Ek1hbnUACAAZACEAJgArADAAQgBKAFcAZABpAG4AtQC+AlwCXgJjAmUCZwJqAmwCcgJ1AnwAAAAAAAACAQAAAAAAAAAYAAAAAAAAAAAAAAAAAAACgQ==",
-            "id" : "FF76B8F0-5C44-4DC3-B19F-03A5706A478D",
-            "name" : "Elgato Compressor"
+            "effectState": "YnBsaXN0MDDYAQIDBAUGBwgJCgsMDQ4PEFRuYW1lXxAPanVjZVBsdWdpblN0YXRlV3ZlcnNpb25UZGF0YVdzdWJ0eXBlXG1hbnVmYWN0dXJlclR0eXBlXGVsZW1lbnQtbmFtZVhVbnRpdGxlZE8RAZpWQzIhkQEAADw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+IDxjb21wcmVzc29yUGFyYW1zPjxQQVJBTSBpZD0iYXR0YWNrIiB2YWx1ZT0iMTAuMDE4NTAxMjgxNzM4MjgiLz48UEFSQU0gaWQ9ImF1dG9tYWtldXAiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9ImJ5cGFzcyIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iZ2FpbiIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0icmF0aW8iIHZhbHVlPSIzLjAyOTk5OTk3MTM4OTc3MSIvPjxQQVJBTSBpZD0icmVsZWFzZSIgdmFsdWU9Ijk5Ljg0OTg4NDAzMzIwMzEyIi8+PFBBUkFNIGlkPSJ0aHJlc2hvbGQiIHZhbHVlPSItMTMuNjgwMDAxMjU4ODUwMSIvPjxlZGl0b3JTZXR0aW5ncyBzaG91bGRMb2FkVHV0b3JpYWw9IjAiLz48L2NvbXByZXNzb3JQYXJhbXM+ABAATxBEAAAAAAAAAAAAAAAHADBLfwAAAAAGdFALPpaWlxR/73g/gAAAI+Hkaz+AAAAsHu5IP2JiNS4YbOgAAAAAQQEoBz7SpBQSSTB6ahJNYW51EmF1ZnjSERITFlExUTLRFBVRMFVJbnB1dNEUF1ZPdXRwdXQACAAZAB4AMAA4AD0ARQBSAFcAZABtAgsCDQJUAlkCXgJjAmgCagJsAm8CcQJ3AnoAAAAAAAACAQAAAAAAAAAYAAAAAAAAAAAAAAAAAAACgQ==",
+            "id": "FF76B8F0-5C44-4DC3-B19F-03A5706A478D",
+            "name": "Elgato Compressor"
           }
         ],
-        "enabled" : true
+        "enabled": true
       },
-      "id" : "0E5650E1-E2D6-4016-9541-EDAD945F8B49",
-      "mute" : false,
-      "name" : "Scarlett XLR",
-      "source" : {
-        "input" : {
-          "deviceID" : "AppleUSBAudioEngine:Focusrite:Scarlett 6i6 USB:00079550:1,2",
-          "selection" : {
-            "busID" : "generic",
-            "type" : "busID"
+      "id": "0E5650E1-E2D6-4016-9541-EDAD945F8B49",
+      "mute": false,
+      "name": "Scarlett XLR",
+      "source": {
+        "input": {
+          "deviceID": "AppleUSBAudioEngine:Focusrite:Scarlett 6i6 USB:00079550:1,2",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
           }
         },
-        "type" : "device"
+        "type": "device"
       },
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "bus" : 5,
-      "duckedBy" : [
-
-      ],
-      "effectRack" : {
-        "effects" : [
-
-        ],
-        "enabled" : true
+      "bus": 5,
+      "duckedBy": [],
+      "effectRack": {
+        "effects": [],
+        "enabled": true
       },
-      "id" : "50FB5CD0-F73E-4439-821C-6CE193C1049E",
-      "mute" : false,
-      "name" : "Integrated Mic",
-      "source" : {
-        "input" : {
-          "deviceID" : "BuiltInMicrophoneDevice",
-          "selection" : {
-            "busID" : "generic",
-            "type" : "busID"
+      "id": "50FB5CD0-F73E-4439-821C-6CE193C1049E",
+      "mute": false,
+      "name": "Integrated Mic",
+      "source": {
+        "input": {
+          "deviceID": "BuiltInMicrophoneDevice",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
           }
         },
-        "type" : "device"
+        "type": "device"
       },
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     }
   ],
-  "devices" : [
+  "devices": [
     {
-      "audioInputs" : [
+      "audioInputs": [],
+      "audioOutputs": [
         {
-          "id" : "generic"
+          "id": "generic"
         }
       ],
-      "audioOutputs" : [
-
-      ],
-      "features" : {
-
+      "features": {},
+      "id": "10EA3DF7-3CED-48F5-93C0-DF09F7E00163",
+      "kind": {
+        "type": "loopback",
+        "value": "F4F0FF7F-4EA2-44DB-8E50-6FEA8F54AFD5"
       },
-      "id" : "AFC0C69A-829B-435E-968A-5E3F46D2FD06",
-      "kind" : {
-        "type" : "loopback",
-        "value" : "AEC94CE0-80F7-4B90-9E92-FC8A004F7328"
-      },
-      "name" : "Elgato Wave Link Macbook"
+      "name": "Elgato Wave Link Bose Out"
     },
     {
-      "audioInputs" : [
-
-      ],
-      "audioOutputs" : [
+      "audioInputs": [],
+      "audioOutputs": [
         {
-          "id" : "generic"
+          "id": "generic"
         }
       ],
-      "features" : {
-
+      "features": {},
+      "id": "18FCE8B8-CF68-4675-818E-35324CF511DA",
+      "kind": {
+        "type": "loopback",
+        "value": "B79CB868-41D7-4CED-B64A-5A307009A22D"
       },
-      "id" : "10EA3DF7-3CED-48F5-93C0-DF09F7E00163",
-      "kind" : {
-        "type" : "loopback",
-        "value" : "F4F0FF7F-4EA2-44DB-8E50-6FEA8F54AFD5"
-      },
-      "name" : "Elgato Wave Link Bose Out"
+      "name": "Elgato Wave Link Microphone Out"
     },
     {
-      "audioInputs" : [
-
-      ],
-      "audioOutputs" : [
+      "audioInputs": [
         {
-          "id" : "generic"
+          "id": "generic"
         }
       ],
-      "features" : {
-
+      "audioOutputs": [],
+      "features": {},
+      "id": "5F2BE2E1-8017-4E0C-B676-1F4F4558B05C",
+      "kind": {
+        "type": "loopback",
+        "value": "F4F0FF7F-4EA2-44DB-8E50-6FEA8F54AFD5"
       },
-      "id" : "A82C9DE8-53C9-4B64-B068-27B14F4A4600",
-      "kind" : {
-        "type" : "loopback",
-        "value" : "AEC94CE0-80F7-4B90-9E92-FC8A004F7328"
-      },
-      "name" : "Elgato Wave Link Macbook Out"
+      "name": "Elgato Wave Link Bose"
     },
     {
-      "audioInputs" : [
-
-      ],
-      "audioOutputs" : [
+      "audioInputs": [
         {
-          "id" : "generic"
+          "id": "generic"
         }
       ],
-      "features" : {
-
+      "audioOutputs": [],
+      "features": {},
+      "id": "83520152-C571-4342-83FB-0BC91AE0001E",
+      "kind": {
+        "type": "loopback",
+        "value": "ABAC032D-5B76-41A9-9A62-013B342419C5"
       },
-      "id" : "DC1C4ACE-2CF6-4589-A06C-990D7C1C7428",
-      "kind" : {
-        "type" : "loopback",
-        "value" : "ABAC032D-5B76-41A9-9A62-013B342419C5"
-      },
-      "name" : "Elgato Wave Link Scarlett Out"
+      "name": "Elgato Wave Link Scarlett"
     },
     {
-      "audioInputs" : [
-
-      ],
-      "audioOutputs" : [
+      "audioInputs": [
         {
-          "id" : "generic",
-          "level" : {
-            "range" : [
+          "id": "generic"
+        }
+      ],
+      "audioOutputs": [],
+      "features": {},
+      "id": "9B0D56C2-A9DE-40E4-8A47-574A3ECA7A5B",
+      "kind": {
+        "type": "loopback",
+        "value": "B79CB868-41D7-4CED-B64A-5A307009A22D"
+      },
+      "name": "Elgato Wave Link Microphone"
+    },
+    {
+      "audioInputs": [],
+      "audioOutputs": [
+        {
+          "id": "generic"
+        }
+      ],
+      "features": {},
+      "id": "A82C9DE8-53C9-4B64-B068-27B14F4A4600",
+      "kind": {
+        "type": "loopback",
+        "value": "AEC94CE0-80F7-4B90-9E92-FC8A004F7328"
+      },
+      "name": "Elgato Wave Link Macbook Out"
+    },
+    {
+      "audioInputs": [
+        {
+          "id": "generic"
+        }
+      ],
+      "audioOutputs": [],
+      "features": {},
+      "id": "AFC0C69A-829B-435E-968A-5E3F46D2FD06",
+      "kind": {
+        "type": "loopback",
+        "value": "AEC94CE0-80F7-4B90-9E92-FC8A004F7328"
+      },
+      "name": "Elgato Wave Link Macbook"
+    },
+    {
+      "audioInputs": [
+        {
+          "id": "generic"
+        }
+      ],
+      "audioOutputs": [
+        {
+          "id": "generic"
+        }
+      ],
+      "features": {},
+      "id": "AppleUSBAudioEngine:Focusrite:Scarlett 6i6 USB:00079550:1,2",
+      "kind": {
+        "type": "thirdParty"
+      },
+      "name": "Scarlett 6i6 USB"
+    },
+    {
+      "audioInputs": [],
+      "audioOutputs": [
+        {
+          "id": "generic",
+          "level": {
+            "range": [
               -40,
               0
             ],
-            "value" : -15
+            "value": -15
           },
-          "mute" : false
+          "mute": false
         }
       ],
-      "features" : {
-
+      "features": {},
+      "id": "BC-87-FA-76-ED-5D:output",
+      "kind": {
+        "type": "thirdParty"
       },
-      "id" : "BC-87-FA-76-ED-5D:output",
-      "kind" : {
-        "type" : "thirdParty"
-      },
-      "name" : "Bose QC Ultra Earbuds"
+      "name": "Bose QC Ultra Earbuds"
     },
     {
-      "audioInputs" : [
+      "audioInputs": [
         {
-          "id" : "generic"
-        }
-      ],
-      "audioOutputs" : [
-
-      ],
-      "features" : {
-
-      },
-      "id" : "83520152-C571-4342-83FB-0BC91AE0001E",
-      "kind" : {
-        "type" : "loopback",
-        "value" : "ABAC032D-5B76-41A9-9A62-013B342419C5"
-      },
-      "name" : "Elgato Wave Link Scarlett"
-    },
-    {
-      "audioInputs" : [
-        {
-          "id" : "generic"
-        }
-      ],
-      "audioOutputs" : [
-
-      ],
-      "features" : {
-
-      },
-      "id" : "5F2BE2E1-8017-4E0C-B676-1F4F4558B05C",
-      "kind" : {
-        "type" : "loopback",
-        "value" : "F4F0FF7F-4EA2-44DB-8E50-6FEA8F54AFD5"
-      },
-      "name" : "Elgato Wave Link Bose"
-    },
-    {
-      "audioInputs" : [
-
-      ],
-      "audioOutputs" : [
-        {
-          "id" : "generic",
-          "level" : {
-            "range" : [
-              -63.5,
-              0
-            ],
-            "value" : -39.6875
-          },
-          "mute" : false
-        }
-      ],
-      "features" : {
-
-      },
-      "id" : "BuiltInSpeakerDevice",
-      "kind" : {
-        "type" : "thirdParty"
-      },
-      "name" : "MacBook Pro Speakers"
-    },
-    {
-      "audioInputs" : [
-        {
-          "id" : "generic"
-        }
-      ],
-      "audioOutputs" : [
-        {
-          "id" : "generic"
-        }
-      ],
-      "features" : {
-
-      },
-      "id" : "AppleUSBAudioEngine:Focusrite:Scarlett 6i6 USB:00079550:1,2",
-      "kind" : {
-        "type" : "thirdParty"
-      },
-      "name" : "Scarlett 6i6 USB"
-    },
-    {
-      "audioInputs" : [
-        {
-          "id" : "generic"
-        }
-      ],
-      "audioOutputs" : [
-
-      ],
-      "features" : {
-
-      },
-      "id" : "9B0D56C2-A9DE-40E4-8A47-574A3ECA7A5B",
-      "kind" : {
-        "type" : "loopback",
-        "value" : "B79CB868-41D7-4CED-B64A-5A307009A22D"
-      },
-      "name" : "Elgato Wave Link Microphone"
-    },
-    {
-      "audioInputs" : [
-        {
-          "id" : "generic",
-          "level" : {
-            "range" : [
+          "id": "generic",
+          "level": {
+            "range": [
               -12,
               12
             ],
-            "value" : -1.364706
+            "value": 2.1176472
           },
-          "mute" : false
+          "mute": false
         }
       ],
-      "audioOutputs" : [
-
-      ],
-      "features" : {
-
+      "audioOutputs": [],
+      "features": {},
+      "id": "BuiltInMicrophoneDevice",
+      "kind": {
+        "type": "thirdParty"
       },
-      "id" : "BuiltInMicrophoneDevice",
-      "kind" : {
-        "type" : "thirdParty"
-      },
-      "name" : "MacBook Pro Microphone"
+      "name": "MacBook Pro Microphone"
     },
     {
-      "audioInputs" : [
-
-      ],
-      "audioOutputs" : [
+      "audioInputs": [],
+      "audioOutputs": [
         {
-          "id" : "generic"
+          "id": "generic",
+          "level": {
+            "range": [
+              -63.5,
+              0
+            ],
+            "value": -7.937496
+          },
+          "mute": false
         }
       ],
-      "features" : {
-
+      "features": {},
+      "id": "BuiltInSpeakerDevice",
+      "kind": {
+        "type": "thirdParty"
       },
-      "id" : "18FCE8B8-CF68-4675-818E-35324CF511DA",
-      "kind" : {
-        "type" : "loopback",
-        "value" : "B79CB868-41D7-4CED-B64A-5A307009A22D"
+      "name": "MacBook Pro Speakers"
+    },
+    {
+      "audioInputs": [],
+      "audioOutputs": [
+        {
+          "id": "generic"
+        }
+      ],
+      "features": {},
+      "id": "DC1C4ACE-2CF6-4589-A06C-990D7C1C7428",
+      "kind": {
+        "type": "loopback",
+        "value": "ABAC032D-5B76-41A9-9A62-013B342419C5"
       },
-      "name" : "Elgato Wave Link Microphone Out"
+      "name": "Elgato Wave Link Scarlett Out"
     }
   ],
-  "hardwareChannelsProvisionedDeviceIDs" : [
-
-  ],
-  "loopbackDevices" : [
+  "hardwareChannelsProvisionedDeviceIDs": [],
+  "loopbackDevices": [
     {
-      "id" : "F4F0FF7F-4EA2-44DB-8E50-6FEA8F54AFD5",
-      "inputDeviceHidden" : false,
-      "inputDeviceID" : "5F2BE2E1-8017-4E0C-B676-1F4F4558B05C",
-      "inputDeviceName" : "Bose",
-      "outputDeviceHidden" : true,
-      "outputDeviceID" : "10EA3DF7-3CED-48F5-93C0-DF09F7E00163",
-      "outputDeviceName" : "Bose Out"
+      "id": "ABAC032D-5B76-41A9-9A62-013B342419C5",
+      "inputDeviceHidden": false,
+      "inputDeviceID": "83520152-C571-4342-83FB-0BC91AE0001E",
+      "inputDeviceName": "Scarlett",
+      "outputDeviceHidden": true,
+      "outputDeviceID": "DC1C4ACE-2CF6-4589-A06C-990D7C1C7428",
+      "outputDeviceName": "Scarlett Out"
     },
     {
-      "id" : "ABAC032D-5B76-41A9-9A62-013B342419C5",
-      "inputDeviceHidden" : false,
-      "inputDeviceID" : "83520152-C571-4342-83FB-0BC91AE0001E",
-      "inputDeviceName" : "Scarlett",
-      "outputDeviceHidden" : true,
-      "outputDeviceID" : "DC1C4ACE-2CF6-4589-A06C-990D7C1C7428",
-      "outputDeviceName" : "Scarlett Out"
+      "id": "AEC94CE0-80F7-4B90-9E92-FC8A004F7328",
+      "inputDeviceHidden": false,
+      "inputDeviceID": "AFC0C69A-829B-435E-968A-5E3F46D2FD06",
+      "inputDeviceName": "Macbook",
+      "outputDeviceHidden": true,
+      "outputDeviceID": "A82C9DE8-53C9-4B64-B068-27B14F4A4600",
+      "outputDeviceName": "Macbook Out"
     },
     {
-      "id" : "AEC94CE0-80F7-4B90-9E92-FC8A004F7328",
-      "inputDeviceHidden" : false,
-      "inputDeviceID" : "AFC0C69A-829B-435E-968A-5E3F46D2FD06",
-      "inputDeviceName" : "Macbook",
-      "outputDeviceHidden" : true,
-      "outputDeviceID" : "A82C9DE8-53C9-4B64-B068-27B14F4A4600",
-      "outputDeviceName" : "Macbook Out"
+      "id": "B79CB868-41D7-4CED-B64A-5A307009A22D",
+      "inputDeviceHidden": false,
+      "inputDeviceID": "9B0D56C2-A9DE-40E4-8A47-574A3ECA7A5B",
+      "inputDeviceName": "Microphone",
+      "outputDeviceHidden": true,
+      "outputDeviceID": "18FCE8B8-CF68-4675-818E-35324CF511DA",
+      "outputDeviceName": "Microphone Out"
     },
     {
-      "id" : "B79CB868-41D7-4CED-B64A-5A307009A22D",
-      "inputDeviceHidden" : false,
-      "inputDeviceID" : "9B0D56C2-A9DE-40E4-8A47-574A3ECA7A5B",
-      "inputDeviceName" : "Microphone",
-      "outputDeviceHidden" : true,
-      "outputDeviceID" : "18FCE8B8-CF68-4675-818E-35324CF511DA",
-      "outputDeviceName" : "Microphone Out"
+      "id": "F4F0FF7F-4EA2-44DB-8E50-6FEA8F54AFD5",
+      "inputDeviceHidden": false,
+      "inputDeviceID": "5F2BE2E1-8017-4E0C-B676-1F4F4558B05C",
+      "inputDeviceName": "Bose",
+      "outputDeviceHidden": true,
+      "outputDeviceID": "10EA3DF7-3CED-48F5-93C0-DF09F7E00163",
+      "outputDeviceName": "Bose Out"
     }
   ],
-  "mainOutput" : {
-    "deviceID" : "AppleUSBAudioEngine:Focusrite:Scarlett 6i6 USB:00079550:1,2",
-    "selection" : {
-      "busID" : "generic",
-      "type" : "busID"
+  "mainOutput": {
+    "deviceID": "AppleUSBAudioEngine:Focusrite:Scarlett 6i6 USB:00079550:1,2",
+    "selection": {
+      "busID": "generic",
+      "type": "busID"
     }
   },
-  "mixes" : [
+  "mixes": [
     {
-      "alwaysShowsVolumeSliders" : true,
-      "bus" : 0,
-      "icon" : {
-        "name" : "Icons\/headphones_m"
+      "alwaysShowsVolumeSliders": true,
+      "bus": 0,
+      "icon": {
+        "name": "Icons/headphones_m"
       },
-      "id" : "1B9F2CED-EF53-4384-8135-767444E270D0",
-      "maximizer" : 0,
-      "maximizerBypassed" : true,
-      "mute" : false,
-      "name" : "Scarlett",
-      "outputs" : [
+      "id": "1B9F2CED-EF53-4384-8135-767444E270D0",
+      "maximizer": 0,
+      "maximizerBypassed": true,
+      "mute": false,
+      "name": "Scarlett",
+      "outputs": [
         {
-          "deviceID" : "AppleUSBAudioEngine:Focusrite:Scarlett 6i6 USB:00079550:1,2",
-          "selection" : {
-            "busID" : "generic",
-            "type" : "busID"
+          "deviceID": "AppleUSBAudioEngine:Focusrite:Scarlett 6i6 USB:00079550:1,2",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
           }
         },
         {
-          "deviceID" : "DC1C4ACE-2CF6-4589-A06C-990D7C1C7428",
-          "selection" : {
-            "busID" : "generic",
-            "type" : "busID"
+          "deviceID": "DC1C4ACE-2CF6-4589-A06C-990D7C1C7428",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
           }
         }
       ],
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": -60
       }
     },
     {
-      "alwaysShowsVolumeSliders" : true,
-      "bus" : 2,
-      "id" : "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
-      "maximizer" : 0,
-      "maximizerBypassed" : true,
-      "mute" : false,
-      "name" : "Macbook",
-      "outputs" : [
+      "alwaysShowsVolumeSliders": true,
+      "bus": 2,
+      "id": "C4ECD778-038F-4402-94F3-7E10EDDC87CB",
+      "maximizer": 0,
+      "maximizerBypassed": true,
+      "mute": false,
+      "name": "Macbook",
+      "outputs": [
         {
-          "deviceID" : "A82C9DE8-53C9-4B64-B068-27B14F4A4600",
-          "selection" : {
-            "busID" : "generic",
-            "type" : "busID"
+          "deviceID": "BuiltInSpeakerDevice",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
           }
         },
         {
-          "deviceID" : "BuiltInSpeakerDevice",
-          "selection" : {
-            "busID" : "generic",
-            "type" : "busID"
+          "deviceID": "A82C9DE8-53C9-4B64-B068-27B14F4A4600",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
           }
         }
       ],
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "alwaysShowsVolumeSliders" : true,
-      "bus" : 3,
-      "id" : "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
-      "maximizer" : 0,
-      "maximizerBypassed" : true,
-      "mute" : false,
-      "name" : "Bose",
-      "outputs" : [
+      "alwaysShowsVolumeSliders": true,
+      "bus": 3,
+      "id": "35982672-036F-4D62-A3CA-F35E6B5BFA4B",
+      "maximizer": 0,
+      "maximizerBypassed": true,
+      "mute": false,
+      "name": "Bose",
+      "outputs": [
         {
-          "deviceID" : "10EA3DF7-3CED-48F5-93C0-DF09F7E00163",
-          "selection" : {
-            "busID" : "generic",
-            "type" : "busID"
+          "deviceID": "10EA3DF7-3CED-48F5-93C0-DF09F7E00163",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
           }
         },
         {
-          "deviceID" : "BC-87-FA-76-ED-5D:output",
-          "selection" : {
-            "busID" : "generic",
-            "type" : "busID"
+          "deviceID": "BC-87-FA-76-ED-5D:output",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
           }
         }
       ],
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     },
     {
-      "alwaysShowsVolumeSliders" : true,
-      "bus" : 1,
-      "icon" : {
-        "name" : "Icons\/stream_m"
+      "alwaysShowsVolumeSliders": true,
+      "bus": 1,
+      "icon": {
+        "name": "Icons/stream_m"
       },
-      "id" : "F624D679-F33F-4128-B817-F667DFC66E60",
-      "maximizer" : 0,
-      "maximizerBypassed" : true,
-      "mute" : false,
-      "name" : "Microphone",
-      "outputs" : [
+      "id": "F624D679-F33F-4128-B817-F667DFC66E60",
+      "maximizer": 0,
+      "maximizerBypassed": true,
+      "mute": false,
+      "name": "Microphone",
+      "outputs": [
         {
-          "deviceID" : "18FCE8B8-CF68-4675-818E-35324CF511DA",
-          "selection" : {
-            "busID" : "generic",
-            "type" : "busID"
+          "deviceID": "18FCE8B8-CF68-4675-818E-35324CF511DA",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
           }
         }
       ],
-      "volume" : {
-        "range" : [
+      "volume": {
+        "range": [
           -60,
           0
         ],
-        "value" : 0
+        "value": 0
       }
     }
   ],
-  "smartSwitch" : {
-    "isEnabled" : false,
-    "priorityList" : [
-
+  "smartSwitch": {
+    "isEnabled": false,
+    "priorityList": [
+      {
+        "name": "Scarlett 6i6 USB",
+        "selection": {
+          "deviceID": "AppleUSBAudioEngine:Focusrite:Scarlett 6i6 USB:00079550:1,2",
+          "selection": {
+            "busID": "generic",
+            "type": "busID"
+          }
+        }
+      }
     ]
   },
-  "version" : 15
+  "version": 15
 }

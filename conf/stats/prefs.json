@@ -1,0 +1,34 @@
+{
+  "Battery_notifications_high": "",
+  "Battery_notifications_low": "low",
+  "Battery_state": true,
+  "CPU_state": true,
+  "CPU_updateInterval": 3,
+  "CPU_updateTopInterval": 3,
+  "Clock_list": {
+    "$data": [
+      {
+        "enabled": true,
+        "format": "yyyy-MM-dd HH:mm:ss",
+        "id": "33026340-0B79-4749-B96C-A9E75B8F7E28",
+        "name": "Local time",
+        "tz": "local"
+      },
+      {
+        "enabled": false,
+        "format": "yyyy-MM-dd HH:mm:ss",
+        "id": "10C9196C-6033-4BE6-AF8F-796ECAC0EE02",
+        "name": "Singapore",
+        "tz": "8"
+      }
+    ]
+  },
+  "Clock_state": true,
+  "Disk_state": true,
+  "Disk_updateInterval": 60,
+  "Network_state": false,
+  "RAM_state": true,
+  "RAM_updateInterval": 3,
+  "RAM_updateTopInterval": 3,
+  "telemetry": false
+}

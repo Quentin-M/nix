@@ -7,7 +7,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 src="$tmp/upstream"
-mkdir -p "$tmp/bin" "$src/scripts" "$tmp/apps"
+mkdir -p "$tmp/bin" "$src/scripts" "$tmp/apps" "$tmp/conf/muesli" "$tmp/conf/shell"
 touch "$src/scripts/MuesliLocalOnly.entitlements"
 cat > "$src/scripts/build_native_app.sh" <<'EOF'
 #!/bin/bash
@@ -26,7 +26,7 @@ chmod +x "$src/scripts/build_native_app.sh"
 up() { git -C "$src" -c user.name=t -c user.email=t@t -c commit.gpgsign=false "$@"; }
 git init -q -b main "$src"
 up add -A && up commit -qm one
-printf '#!/bin/bash\necho "$1" >> "%s/seeds"\n' "$tmp" > "$tmp/muesli.sh" && chmod +x "$tmp/muesli.sh"
+printf '#!/bin/bash\necho "$*" >> "%s/seeds"; ls -d "%s/apps/Muesli.app" >/dev/null\n' "$tmp" "$tmp" > "$tmp/conf/shell/appsync.py" && chmod +x "$tmp/conf/shell/appsync.py"
 
 stub() { printf '#!/bin/bash\n%s\n' "$2" > "$tmp/bin/$1"; chmod +x "$tmp/bin/$1"; }
 stub security 'cat "'"$tmp"'/identities"'
@@ -37,12 +37,14 @@ stub PlistBuddy '[[ $2 == *SUFeedURL* ]] && echo "${FEED:-}" || echo Muesli'
 stub launchctl 'echo "$1" >> "'"$tmp"'/ctl"'
 export HOME="$tmp/home"
 mkdir -p "$HOME/Library/LaunchAgents" && touch "$HOME/Library/LaunchAgents/org.nix-community.home.keep-Muesli.plist"
-# install.sh puts /usr/bin first on PATH; route the stubbed tools by absolute path instead.
-sed -e "s#/usr/libexec/PlistBuddy#$tmp/bin/PlistBuddy#; s#/usr/bin/open#$tmp/bin/open#" \
-  -e "s#^export PATH=.*#export PATH=\"$tmp/bin:\$PATH\"#" "$here/install.sh" > "$tmp/install.sh"
+# macapp.sh puts /usr/bin first on PATH; route the stubbed tools by absolute path instead.
+for f in muesli/install.sh shell/macapp.sh; do
+  sed -e "s#/usr/libexec/PlistBuddy#$tmp/bin/PlistBuddy#; s#/usr/bin/open#$tmp/bin/open#" \
+    -e "s#^export PATH=.*#export PATH=\"$tmp/bin:\$PATH\"#" "$here/../$f" > "$tmp/conf/$f"
+done
 export MUESLI_REPO="file://$src" MUESLI_APP="$tmp/apps/Muesli.app" MUESLI_CACHE="$tmp/cache" XDG_STATE_HOME="$tmp/state" CALLS="$tmp/calls"
 mkdir -p "$tmp/cache/src" && touch "$tmp/cache/src/not-a-checkout"
-run() { : > "$tmp/calls"; : > "$tmp/ctl"; bash "$tmp/install.sh" > "$tmp/out" 2>&1 && echo 0 || echo $?; }
+run() { : > "$tmp/calls"; : > "$tmp/ctl"; bash "$tmp/conf/muesli/install.sh" > "$tmp/out" 2>&1 && echo 0 || echo $?; }
 signed() { awk '/--sign/ {print $NF}' "$tmp/calls" | sed "s#$MUESLI_APP.new/Contents/##; s#$MUESLI_APP.new#APP#" | tr '\n' ';'; }
 
 fail=0
@@ -65,7 +67,7 @@ check "Frameworks/Sparkle.framework;Frameworks/Sparkle.framework/Versions/B/Auto
 grep -q -- "--entitlements $tmp/cache/src/scripts/MuesliLocalOnly.entitlements" "$tmp/calls" && check y y "app gets the local-only entitlements" || check y n "app gets the local-only entitlements"
 [[ -d $MUESLI_APP && ! -e $MUESLI_APP.new && ! -e $tmp/cache/out ]] && check y y "swapped into place, staging removed" || check y n "swapped into place, staging removed"
 check "" "$(grep '^open' "$tmp/calls" || true)" "not relaunched when it was not running"
-check seed "$(cat "$tmp/seeds")" "seeds the repo settings before the first launch"
+check "sync muesli" "$(cat "$tmp/seeds")" "syncs the repo settings before the first launch"
 [[ ! -e $tmp/cache/src/not-a-checkout ]] && check y y "replaces a cache that is not a checkout" || check y n "replaces a cache that is not a checkout"
 
 check 0 "$(run)" "second run"

@@ -18,10 +18,10 @@
 
   inherit (import ../conf/pkgs/homebrew.nix { inherit isPro; }) keepRunning;
 
-  # App settings <-> repo (DockDoor Pro, Wave Link, BetterShot, Muesli, Alfred). nixpkgs python3, so appsync
-  # works without Xcode or the Command Line Tools.
+  # App settings <-> repo (conf/shell/appsync.py). nixpkgs python3 and git, so it works without Xcode or the
+  # Command Line Tools.
   appsync = pkgs.writeShellScriptBin "appsync" ''
-    PATH=${pkgs.python3}/bin:$PATH exec "${repo}/conf/shell/appsync.sh" "$@"
+    PATH=${pkgs.lib.makeBinPath [pkgs.python3 pkgs.git]}:$PATH exec "${repo}/conf/shell/appsync.py" "$@"
   '';
 
   shellAliases = import ../conf/shell/aliases.nix {
@@ -203,10 +203,11 @@ in
           '';
         }
         // lib.optionalAttrs stdenv.isDarwin {
-          # DockDoor Pro, Wave Link, BetterShot, Alfred: a new Mac takes the repo settings once;
-          # `appsync backup|restore` syncs after that.
+          # Three-way merge of every app's settings with the repo: what changed on this Mac lands in the
+          # worktree to commit, what a pull brought lands in the apps.
           setupAppSettings = config.lib.dag.entryAfter ["writeBoundary"] ''
-            $DRY_RUN_CMD ${lib.getExe appsync} seed || echo "appsync seed: an app failed, see above; the switch goes on" >&2
+            $DRY_RUN_CMD ${lib.getExe appsync} || echo "appsync: an app failed, see above; the switch goes on" >&2
+            $DRY_RUN_CMD ${repo}/conf/wavelink/wavelink.sh plugins
           '';
 
           # Free Cmd+Space for Alfred: disable Spotlight's "Show Spotlight search" (id 64).
@@ -233,7 +234,7 @@ in
     };
 
     # `open -W` attaches to a running app or launches it, and returns when it exits; launchd then runs
-    # it again. appsync and conf/muesli/install.sh unload an app's agent while they need it closed.
+    # it again. appsync and conf/shell/macapp.sh unload an app's agent while they need it closed.
     launchd.agents = lib.optionalAttrs stdenv.isDarwin (
       lib.listToAttrs (map (app:
         lib.nameValuePair "keep-${lib.replaceStrings [" "] ["-"] app}" {

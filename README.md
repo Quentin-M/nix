@@ -32,8 +32,11 @@ agent each.
 
 - Wave Link: install the Marketplace plugins listed in `conf/wavelink/README.md`
 
-- App settings (DockDoor Pro, Wave Link, BetterShot, Muesli, Alfred): `appsync backup` copies live settings into the
-  repo, then commit; `appsync restore` applies the repo settings after a pull
+- App settings (DockDoor Pro, Wave Link, BetterShot, Muesli, Bloom, Dimble, Stats, Hammerspoon, LuLu, Alfred) sync
+  on every `make nix`: a three-way merge against the last sync, so changes made on this Mac land in the repo
+  (review and commit them) and pulled changes land in the apps. If both sides changed a setting, this Mac wins.
+  - `appsync` runs the merge alone; `appsync backup|restore [app]` makes this Mac or the repo win everywhere
+  - Licenses, tokens, permissions, Dimble's icon layout and LuLu's rules stay on each Mac
 
 ## Update & Testing
 

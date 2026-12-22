@@ -1,0 +1,701 @@
+{
+  "BloomCustomContextMenu": [
+    {
+      "$json": {
+        "action": "open",
+        "children": [],
+        "enabled": true,
+        "id": "BE6EBB9D-267C-400F-8445-8C1DD9E5C76F",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "openWith",
+        "children": [],
+        "enabled": true,
+        "id": "79E8B386-E319-4D1E-B25D-0FF4BDEAA2CA",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "openInNewTab",
+        "children": [],
+        "enabled": true,
+        "id": "AE01151E-660D-446C-BE81-70898468BC03",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "showPackageContents",
+        "children": [],
+        "enabled": true,
+        "id": "F8308337-BF1A-45B8-8EEF-32936C67A21B",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "showOriginal",
+        "children": [],
+        "enabled": true,
+        "id": "46DC172E-035F-4AD9-8DAE-BA3381EC6A39",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "download",
+        "children": [],
+        "enabled": true,
+        "id": "FAD76093-C198-4F7A-8B12-D74462116CF5",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "removeKeepDownloaded",
+        "children": [],
+        "enabled": true,
+        "id": "158D73EF-4BF1-4340-9A03-CC9950BEA304",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "keepDownloaded",
+        "children": [],
+        "enabled": true,
+        "id": "306D2C40-FD0F-470F-8BB4-87054E91AAA3",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "removeDownload",
+        "children": [],
+        "enabled": true,
+        "id": "6A2E5B85-FBE4-476B-8D7B-12B2DE50199D",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "898F3497-24FD-4CF0-9E4C-2FBAB2D4CF53",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "eject",
+        "children": [],
+        "enabled": true,
+        "id": "4D507A18-3DB0-4A36-A11E-17CE60E4B2EE",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "88887029-7D48-4098-9AF9-93ADE7E1288A",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "dropIn",
+        "children": [],
+        "enabled": true,
+        "id": "DD2B0C08-4F88-414B-9BB0-8BCCE00C79A4",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "6735D93D-5825-4739-99EC-FB193B3CEB5C",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "newFolder",
+        "children": [],
+        "enabled": true,
+        "id": "4F4912F3-50F6-4FB4-A56C-57B3FB7F62CA",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "newFolderWithSelection",
+        "children": [],
+        "enabled": true,
+        "id": "0E6583DA-12EF-4F27-90B4-A191B7EFE0D1",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "newFile",
+        "children": [],
+        "enabled": true,
+        "id": "445D384E-EE78-402A-A0B9-707E42CC294F",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "newFileFromTemplate",
+        "children": [],
+        "enabled": false,
+        "id": "59AAF6F8-799E-4F93-A2EB-8B3611DA6539",
+        "name": "New File from Template"
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "CF82BC81-72F0-451C-A05E-82AA5ECF0846",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "copy",
+        "children": [],
+        "enabled": true,
+        "id": "433973B2-364A-49C0-BEB8-2D1992172702",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "copyPath",
+        "children": [],
+        "enabled": true,
+        "id": "0DB464A1-CAEA-483A-9D70-8C6A5D7AC364",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "cut",
+        "children": [],
+        "enabled": true,
+        "id": "9D282337-6457-4ADC-BD8B-6B545BD6FEC3",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "paste",
+        "children": [],
+        "enabled": true,
+        "id": "4E9E9D24-DB26-41BE-8A03-C72C97F9AC55",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "move",
+        "children": [],
+        "enabled": false,
+        "id": "20587447-2F97-4938-938C-108A08AABD4E",
+        "name": "Move to"
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "6CDB7C3D-FB79-4265-86DE-7B7CDBF3601C",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "googleDriveCopyLink",
+        "children": [],
+        "enabled": true,
+        "id": "1C3E260C-1E37-457D-BC40-20B5A3D6009A",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "googleDriveOpen",
+        "children": [],
+        "enabled": true,
+        "id": "0D975CBE-FE33-4F18-8EBF-8DF20E66C465",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "5E86D42D-077C-42F8-80FB-55030EC86B1A",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "rename",
+        "children": [],
+        "enabled": true,
+        "id": "40713732-902F-45D6-A2A3-A74F72D01F4C",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "renameWith",
+        "children": [],
+        "enabled": false,
+        "id": "3625C2F9-A7CF-45FF-8013-5CA82B205016",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "compress",
+        "children": [],
+        "enabled": true,
+        "id": "170BF6BC-61A2-4D18-9DCA-CD761F91FEFB",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "duplicate",
+        "children": [],
+        "enabled": true,
+        "id": "059B3F9A-6BB6-47E7-BDCE-407115874AC6",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "makeAlias",
+        "children": [],
+        "enabled": true,
+        "id": "A2CAEA90-F6FA-4642-B063-CC2F84BEC173",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "getInfo",
+        "children": [],
+        "enabled": true,
+        "id": "6753FE81-C339-43A1-B49A-8F9E1B7DAF94",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "share",
+        "children": [],
+        "enabled": true,
+        "id": "E914B6BB-A160-4F0A-A611-746F54F30E78",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "C2082CB0-A01C-4038-A862-A20B37961B2F",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "scan",
+        "children": [],
+        "enabled": true,
+        "id": "158889FC-3D28-474D-ABB1-D008EB21CB2A",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "organize",
+        "children": [],
+        "enabled": true,
+        "id": "6B1D5741-7409-467A-AD98-BC58C69E134E",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "revealInFinder",
+        "children": [],
+        "enabled": true,
+        "id": "E274C62F-CC39-4C98-9C94-0ED1D3F73A23",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "extendedActions",
+        "children": [],
+        "enabled": true,
+        "id": "4541B98E-EC6E-42CF-88FC-1FF7F283AC96",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "FA65051F-961C-4130-A308-59A322313842",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "labelColor",
+        "children": [],
+        "enabled": true,
+        "id": "01F1F7B9-7561-48A5-9A28-17575B891663",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "472CAF7E-55C7-4488-B454-15E7BDF96AC2",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "moveToTrash",
+        "children": [],
+        "enabled": true,
+        "id": "0A1EBDF4-645D-4796-803F-F11FF91DB55D",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "removeImmediately",
+        "children": [],
+        "enabled": true,
+        "id": "F3D5C89A-8BAE-47D2-BB44-02C54FF53078",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "separator",
+        "children": [],
+        "enabled": true,
+        "id": "37DC979A-6D0D-4C66-9F78-ECD318B52BA5",
+        "name": ""
+      }
+    },
+    {
+      "$json": {
+        "action": "setAs",
+        "children": [],
+        "enabled": true,
+        "id": "7B6766B1-BC5F-4CDF-B62B-9C2D2E5D95AA",
+        "name": ""
+      }
+    }
+  ],
+  "BloomFavorites": [
+    {
+      "$json": {
+        "iconName": "house",
+        "title": "@USER@",
+        "url": "file://@HOME@/"
+      }
+    },
+    {
+      "$json": {
+        "iconName": "apple.terminal",
+        "title": "Applications",
+        "url": "file:///Applications/"
+      }
+    },
+    {
+      "$json": {
+        "iconName": "menubar.dock.rectangle",
+        "title": "Desktop",
+        "url": "file://@HOME@/Desktop/"
+      }
+    },
+    {
+      "$json": {
+        "iconName": "arrow.down.circle",
+        "title": "Downloads",
+        "url": "file://@HOME@/Downloads/"
+      }
+    },
+    {
+      "$json": {
+        "iconName": "doc",
+        "title": "Documents",
+        "url": "file://@HOME@/Documents/"
+      }
+    },
+    {
+      "$json": {
+        "iconName": "music.note",
+        "title": "Music",
+        "url": "file://@HOME@/Music/"
+      }
+    },
+    {
+      "$json": {
+        "iconName": "film",
+        "title": "Movies",
+        "url": "file://@HOME@/Movies/"
+      }
+    },
+    {
+      "$json": {
+        "iconName": "photo",
+        "title": "Pictures",
+        "url": "file://@HOME@/Pictures/"
+      }
+    },
+    {
+      "$json": {
+        "iconName": "trash",
+        "title": "Trash",
+        "url": "file://@HOME@/.Trash/"
+      }
+    }
+  ],
+  "BloomInAppShortcuts": [
+    {
+      "$json": {
+        "identifier": "NextPanel",
+        "shortcut": {
+          "carbonKeyCode": 48,
+          "carbonModifiers": 2048
+        }
+      }
+    },
+    {
+      "$json": {
+        "identifier": "PreviousPanel",
+        "shortcut": {
+          "carbonKeyCode": 48,
+          "carbonModifiers": 2560
+        }
+      }
+    },
+    {
+      "$json": {
+        "identifier": "Open",
+        "shortcut": {
+          "carbonKeyCode": 36,
+          "carbonModifiers": 256
+        }
+      }
+    },
+    {
+      "$json": {
+        "identifier": "GoToEnclosingFolder",
+        "shortcut": {
+          "carbonKeyCode": 32,
+          "carbonModifiers": 256
+        }
+      }
+    },
+    {
+      "$json": {
+        "identifier": "RemoveImmediately",
+        "shortcut": {
+          "carbonKeyCode": 51,
+          "carbonModifiers": 768
+        }
+      }
+    },
+    {
+      "$json": {
+        "identifier": "EmptyTrash",
+        "shortcut": {
+          "carbonKeyCode": 51,
+          "carbonModifiers": 2816
+        }
+      }
+    }
+  ],
+  "BloomRemovingFilesAlertDisabled": true,
+  "BloomSidebarCollapseState": [
+    {
+      "$json": {
+        "collapsed": false,
+        "id": "A5FE1C6C-EF93-4D6A-9F66-14AF4938E3DC",
+        "type": "favorites"
+      }
+    },
+    {
+      "$json": {
+        "collapsed": false,
+        "id": "F3769094-2459-43C8-B55B-1BD72D0CBD5A",
+        "type": "workspaces"
+      }
+    },
+    {
+      "$json": {
+        "collapsed": false,
+        "id": "89A444DD-1284-418B-AA6A-D13EB8D22767",
+        "type": "tags"
+      }
+    },
+    {
+      "$json": {
+        "collapsed": false,
+        "id": "D2E26DC5-12C8-4B55-B34F-EAA935FB7F92",
+        "type": "locations"
+      }
+    }
+  ],
+  "BloomSidebarVisibilityGroups": [
+    {
+      "$json": {
+        "id": "favorites",
+        "states": [
+          {
+            "location": "home",
+            "visible": true
+          },
+          {
+            "location": "applications",
+            "visible": true
+          },
+          {
+            "location": "desktop",
+            "visible": true
+          },
+          {
+            "location": "downloads",
+            "visible": true
+          },
+          {
+            "location": "documents",
+            "visible": true
+          },
+          {
+            "location": "music",
+            "visible": true
+          },
+          {
+            "location": "movies",
+            "visible": true
+          },
+          {
+            "location": "pictures",
+            "visible": true
+          },
+          {
+            "location": "trash",
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "$json": {
+        "id": "workspaces",
+        "states": [
+          {
+            "location": "workspaces",
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "$json": {
+        "id": "cloud",
+        "states": [
+          {
+            "location": "iCloudDrive",
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "$json": {
+        "id": "locations",
+        "states": [
+          {
+            "location": "localMachine",
+            "visible": true
+          },
+          {
+            "location": "volumes",
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "$json": {
+        "id": "network",
+        "states": [
+          {
+            "location": "network",
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "$json": {
+        "id": "recents",
+        "states": [
+          {
+            "location": "recents",
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "$json": {
+        "id": "tags",
+        "states": [
+          {
+            "location": "tags",
+            "visible": true
+          }
+        ]
+      }
+    }
+  ],
+  "BloomUseShallowSearch": false,
+  "KeyboardShortcuts_com.asiafu.Bloom.openGlobalFinder": {
+    "$json": {
+      "carbonKeyCode": 36,
+      "carbonModifiers": 768
+    }
+  }
+}
