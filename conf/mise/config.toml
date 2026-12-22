@@ -1,0 +1,10 @@
+[tools]
+bun = "1.4.4"
+go = "latest"
+node = "22"
+rust = "1.99.0"
+terraform = "1.14.7"
+terragrunt = "1.0.1"
+
+[settings]
+idiomatic_version_file_enable_tools = ["terraform", "terragrunt"]

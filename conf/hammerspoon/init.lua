@@ -1,7 +1,7 @@
 -- Volume up/down keys (Razer dial) drive the Wave Link mix on the main output whenever the
 -- output device has no volume control of its own (Scarlett 6i6). Talks to Wave Link's
 -- local JSON-RPC websocket - the Stream Deck API, which needs Origin streamdeck:// - via websocat.
-hs.autoLaunch(true)
+hs.autoLaunch(false) -- launchd starts it (keepRunning in conf/pkgs/homebrew.nix)
 hs.dockIcon(false)
 require("hs.ipc") -- CLI: /Applications/Hammerspoon.app/Contents/Frameworks/hs/hs -c '<lua>'
 

@@ -95,10 +95,13 @@ in {
       KeyRepeat = 2;
       InitialKeyRepeat = 15;
       ApplePressAndHoldEnabled = false; # held keys repeat (nvim hjkl)
+      # Curly quotes and long dashes break pasted commands.
+      NSAutomaticQuoteSubstitutionEnabled = false;
+      NSAutomaticDashSubstitutionEnabled = false;
     };
     screencapture.location = "~/Downloads";
 
-    # Fn alone belongs to TypeWhisper (push to talk); emoji stay on Fn+E and Ctrl+Cmd+Space.
+    # Fn alone belongs to Muesli (push to talk); emoji stay on Fn+E and Ctrl+Cmd+Space.
     hitoolbox.AppleFnUsageType = "Do Nothing";
 
     # Hide date/time - we use Stats' date/time instead

@@ -11,8 +11,9 @@ git clone git@github.com:Quentin-M/nix.git ~/.config/nixpkgs
 
 ### MacOS
 
-Launch each app once and grant what it asks in System Settings → Privacy & Security. Nix sets
-Login Items from `loginItems` in `conf/pkgs/homebrew.nix`:
+Launch each app once and grant what it asks in System Settings → Privacy & Security. The apps in
+`keepRunning` (`conf/pkgs/homebrew.nix`) start at login and come back whenever they exit, through one launchd
+agent each.
 
 | App | Permissions | Notes |
 | --- | --- | --- |
@@ -24,24 +25,15 @@ Login Items from `loginItems` in `conf/pkgs/homebrew.nix`:
 | Stats | | |
 | LuLu (personal only) | System Settings → General → Login Items & Extensions → Network Extensions: allow LuLu, then Allow its filter configuration | |
 | OpenDisk | Full Disk Access, to scan system folders | |
+| Muesli | Microphone, Accessibility, Input Monitoring | Built from STRML's fork: run `make apps` to install or update it. Needs Xcode |
 
 - Set 1Password to Cmd+Shift+P
   - Enable its menu bar icon to keep it alive
 
 - Wave Link: install the Marketplace plugins listed in `conf/wavelink/README.md`
 
-- App settings (DockDoor Pro, Wave Link, BetterShot, Alfred): `appsync backup` copies live settings into the
+- App settings (DockDoor Pro, Wave Link, BetterShot, Muesli, Alfred): `appsync backup` copies live settings into the
   repo, then commit; `appsync restore` applies the repo settings after a pull
-
-## TODO
-
-Test the YouTube Music TUIs on a Mac with YouTube Premium (log in to music.youtube.com in Chrome first):
-```
-ytm setup && ytm                                   # ytm-player, reads Chrome cookies
-ymc login && ymc whoami && ymc                     # youtube-music-cli, OAuth device flow
-ymc login --cookies-from-browser chrome            # ymc fallback if OAuth fails
-```
-Keep the better one, drop the other from `conf/pkgs/homebrew.nix` / `src/home.nix`.
 
 ## Update & Testing
 

@@ -17,6 +17,8 @@ let
     dig = "doggo";
     cat = "bat";
     du = "dust";
+    watch = "viddy";
+    kt = "stern"; # kt -n engine replay; zim-kubectl owns the other k* aliases
 
     python = "python3";
     d = if isDarwin then "docker" else "sudo docker"; # OrbStack needs no sudo

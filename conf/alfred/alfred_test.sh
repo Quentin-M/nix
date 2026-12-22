@@ -57,7 +57,7 @@ check "$repo/Alfred.alfredpreferences" "$(plutil -extract current raw "$pointer"
 check "BBB" "$(plutil -extract localhash raw "$pointer")" "localhash kept"
 check "262144" "$(mod BBB)" "repoint leaves local settings alone"
 
-mkdir "$tmp/apps/TypeWhisper.app"
+mkdir "$tmp/apps/Muesli.app"
 touch "$tmp/running"
 out="$(seed)"
 check "osascript -e quit app \"Alfred 5\";open -a Alfred 5;" "$(calls)" "new app: Alfred relaunched to list it"

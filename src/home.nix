@@ -16,9 +16,9 @@
     then "Library/Application Support/k9s"
     else ".config/k9s";
 
-  inherit (import ../conf/pkgs/homebrew.nix { inherit isPro; }) loginItems;
+  inherit (import ../conf/pkgs/homebrew.nix { inherit isPro; }) keepRunning;
 
-  # App settings <-> repo (DockDoor Pro, Wave Link, BetterShot, Alfred). nixpkgs python3, so appsync
+  # App settings <-> repo (DockDoor Pro, Wave Link, BetterShot, Muesli, Alfred). nixpkgs python3, so appsync
   # works without Xcode or the Command Line Tools.
   appsync = pkgs.writeShellScriptBin "appsync" ''
     PATH=${pkgs.python3}/bin:$PATH exec "${repo}/conf/shell/appsync.sh" "$@"
@@ -57,6 +57,7 @@
     curl
     openssl
     unixtools.watch
+    viddy # watch with diffs and rewind, aliased to `watch`
 
     # build tools
     wget
@@ -69,6 +70,7 @@
     awscli2
     kubectl
     kubectx
+    stern # logs of every matching pod at once, aliased to `kt`
 
     # nvim nix tooling (neovim itself installed via programs.neovim below)
     nixd
@@ -215,36 +217,47 @@ in
             $DRY_RUN_CMD /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
           '';
 
-          # Login Items match conf/pkgs/homebrew.nix: stale ones removed, missing ones added.
-          # Apps not installed yet are skipped until the next switch.
-          setupLoginItems = config.lib.dag.entryAfter ["writeBoundary"] ''
-            want=()
-            for app in ${pkgs.lib.escapeShellArgs loginItems}; do
-              [[ -d $app ]] && want+=("$app")
-            done
-            $DRY_RUN_CMD /usr/bin/osascript - "''${want[@]}" <<'APPLESCRIPT'
+          # launchd starts these apps (launchd.agents below); other apps' Login Items stay.
+          clearLoginItems = config.lib.dag.entryAfter ["setupLaunchAgents"] ''
+            $DRY_RUN_CMD /usr/bin/osascript - ${lib.escapeShellArgs (map (app: "/Applications/${app}.app") keepRunning)} <<'APPLESCRIPT'
           on run argv
             tell application "System Events"
               repeat with i from (count of login items) to 1 by -1
-                set p to path of login item i
-                if p is missing value or argv does not contain p then delete login item i
-              end repeat
-              set have to path of every login item
-              repeat with p in argv
-                if have does not contain (contents of p) then make login item at end with properties {path:(contents of p), hidden:false}
+                if argv contains (path of login item i) then delete login item i
               end repeat
             end tell
           end run
           APPLESCRIPT
           '';
-
-          # ytm-player for the `ytm` YouTube Music TUI; macOS only, it loads libmpv from Homebrew.
-          installUvTools = config.lib.dag.entryAfter ["writeBoundary" "installPackages"] ''
-            ${lib.getExe uv} tool list 2>/dev/null | grep -q "^ytm-player " \
-              || $DRY_RUN_CMD ${lib.getExe uv} tool install --force ytm-player
-          '';
         };
     };
+
+    # `open -W` attaches to a running app or launches it, and returns when it exits; launchd then runs
+    # it again. appsync and conf/muesli/install.sh unload an app's agent while they need it closed.
+    launchd.agents = lib.optionalAttrs stdenv.isDarwin (
+      lib.listToAttrs (map (app:
+        lib.nameValuePair "keep-${lib.replaceStrings [" "] ["-"] app}" {
+          enable = true;
+          config = {
+            ProgramArguments = ["/usr/bin/open" "-gjW" "/Applications/${app}.app"];
+            KeepAlive.PathState."/Applications/${app}.app" = true;
+          };
+        })
+      keepRunning)
+      // lib.optionalAttrs isPro {
+        paddock-serve = {
+          enable = true;
+          config = {
+            ProgramArguments = ["${paddock}/src/paddock.sh" "serve"];
+            EnvironmentVariables.PATH = "${config.home.homeDirectory}/.local/share/mise/shims:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+            KeepAlive = true;
+            ThrottleInterval = 60;
+            StandardOutPath = "${config.home.homeDirectory}/Library/Logs/paddock-serve.log";
+            StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/paddock-serve.log";
+          };
+        };
+      }
+    );
 
     # Nix-index with the weekly prebuilt database; `, cmd` runs any nixpkgs binary.
     programs.nix-index.enable = true;
@@ -279,6 +292,19 @@ in
       userSettings = lib.importJSON ../conf/zed/settings.json;
       userKeymaps = lib.importJSON ../conf/zed/keymap.json;
     };
+    # Tool versions, and a three-day wait on new packages in npm, bun and uv.
+    xdg.configFile."mise/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${repo}/conf/mise/config.toml";
+    xdg.configFile."uv/uv.toml".text = ''
+      exclude-newer = "3 days"
+    '';
+    home.file.".bunfig.toml".text = ''
+      [install]
+      minimumReleaseAge = 259200
+    '';
+    home.file.".npmrc".text = ''
+      min-release-age=3
+      ignore-scripts=true
+    '';
     programs.btop.enable = true;
     programs.k9s.enable = true;
     home.file."${k9sDir}/plugins.yaml".source = ../conf/k9s/plugins.yaml;

@@ -2,18 +2,11 @@
   common = {
     taps = [
       "multiplex-term/tap"
-      "typewhisper/tap"
       "fif7y/tap"
       "beamivalice/tap"
-      {
-        name = "involvex/youtube-music-cli";
-        clone_target = "https://github.com/involvex/youtube-music-cli.git";
-      }
     ];
     brews = [
       "multiplex-term/tap/mpx" # binds this machine to the Multiplex app
-      "mpv" # playback for the YouTube Music TUIs (ytm-player loads libmpv from /opt/homebrew/lib)
-      "involvex/youtube-music-cli/youtube-music-cli" # ymc, YouTube Music TUI
       "beamivalice/tap/sushi" # local model server, the omp `sushi` provider (`paddock serve`)
     ];
     casks = [
@@ -39,17 +32,17 @@
       "elgato-wave-link"
       "hammerspoon" # volume keys -> Wave Link mix (conf/hammerspoon)
       "focusrite-control" # Scarlett 6i6 2nd gen; focusrite-control-2 only drives 4th gen+
-      "typewhisper/tap/typewhisper" # speech-to-text
     ];
-    # Login Items, applied by home.nix: exactly this list, anything else is removed.
-    loginItems = [
-      "/Applications/Alfred 5.app"
-      "/Applications/Dimble.app"
-      "/Applications/DockDoor Pro.app"
-      "/Applications/Hammerspoon.app"
-      "/Applications/BetterShot.app"
-      "/Applications/Stats.app"
-      "/Applications/TypeWhisper.app"
+    # Started at login and restarted whenever they exit: one launchd agent each (home.nix).
+    keepRunning = [
+      "Alfred 5"
+      "BetterShot"
+      "Bloom"
+      "Dimble"
+      "DockDoor Pro"
+      "Hammerspoon"
+      "Muesli"
+      "Stats"
     ];
   };
 
@@ -63,7 +56,7 @@
       "hashicorp/tap/hashicorp-vagrant"
       "virtualbox"
     ];
-    loginItems = ["/Applications/LuLu.app"];
+    keepRunning = ["LuLu"];
   };
 
   pro = {
