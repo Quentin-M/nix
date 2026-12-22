@@ -2,7 +2,6 @@
   common = {
     taps = [
       "multiplex-term/tap"
-      "fif7y/tap"
       "beamivalice/tap"
     ];
     brews = [
@@ -20,7 +19,6 @@
       "1password"
       "1password-cli"
       "alfred" # launcher on Cmd+Space (home.nix)
-      "fif7y/tap/dimble" # menu bar manager
       "dockdoor-pro" # Dock replacement
       "stats"
       "keka"

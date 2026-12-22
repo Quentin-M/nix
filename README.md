@@ -18,7 +18,7 @@ agent each.
 | App | Permissions | Notes |
 | --- | --- | --- |
 | Alfred 5 | Accessibility | Activate the Powerpack (Mega Supporter) license. Settings live in `conf/alfred` (`conf/alfred/README.md`); on a fresh Mac launch Alfred once, then rerun nix for the Cmd+Space hotkey (Spotlight's shortcut is disabled) |
-| Dimble | Accessibility, Screen Recording | Screen Recording is optional: animations and Live Activities need it |
+| Dimble | Accessibility, Screen Recording | Built from our fork: run `make apps` to install or update it, before the first `make nix` on a Mac that has the cask. Needs Xcode. Screen Recording is optional: animations and Live Activities need it |
 | DockDoor Pro | Accessibility, Screen Recording | Replaces the Dock. Settings: `conf/dockdoor/README.md`. Paid: $20 license, 14-day trial |
 | Hammerspoon | Accessibility | Volume keys -> Wave Link |
 | Better Shot | Screen Recording, Accessibility | Input Monitoring for cursor effects, Microphone/Camera for narrated recordings. Settings: `conf/bettershot/README.md` |
