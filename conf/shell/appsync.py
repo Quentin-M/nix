@@ -121,6 +121,8 @@ class App:
     local: str = r"(?!)"  # regex on the start of top-level keys that stay on the Mac
     local_fields: dict = field(default_factory=dict)  # the same, inside one JSON value
     unordered: tuple = ()  # lists the app shuffles on save
+    setup: dict = field(default_factory=dict)  # what its first-run wizard would set, until the first of them is
+    fallback: dict = field(default_factory=dict)  # what the app picks by itself for now: the repo's value stays
     icons: str = ""  # folder of custom icons, copied to icons/ beside the repo file
 
 
@@ -163,8 +165,12 @@ APPS = {
         JsonFile(f"{SUPPORT}/Muesli/config.json"),
         ("-x", "Muesli"),
         "user_name$|contribution_|launch_at_login$"  # launchd starts it
-        "|has_completed_onboarding$|onboarding_"  # onboarding grants permissions on each Mac
+        "|has_completed_onboarding$|onboarding_"
         "|indicator_origin$|saved_floating_indicator_anchor$|time_turner_selected_displays$",
+        # Its wizard puts its own hotkey and models over the synced ones. grants.sh does the permissions.
+        setup={"has_completed_onboarding": True, "onboarding_use_case": "dictation_and_meetings"},
+        # Until the synced speech model is downloaded, it moves meetings to Apple's and saves that.
+        fallback={"meeting_transcription_backend": "apple-speech", "meeting_transcription_model": "apple-speech-transcriber"},
     ),
     "bloom": App(
         "Bloom",
@@ -356,6 +362,10 @@ class Sync:
             out[key] = strings(value, self.to_repo)
         return out
 
+    def wizard(self, live, mode):
+        """Settings that spare this Mac the app's first-run wizard."""
+        return {} if mode == "backup" or live.get(next(iter(self.app.setup), None)) else self.app.setup
+
     def live_form(self, merged, live, live_shared):
         """Merged settings for this Mac, with everything local kept."""
         new = {k: v for k, v in live.items() if k not in live_shared}
@@ -414,6 +424,9 @@ class Sync:
         base = read_json(self.base_file)
         if mode == "restore" or base is None or not live:
             return live, shared, repo, []
+        for key, value in self.app.fallback.items():
+            if key in repo and shared.get(key) == value:
+                base[key] = value
         conflicts = []
         return live, shared, merge(base, shared, repo, conflicts), conflicts
 
@@ -426,14 +439,14 @@ class Sync:
         if live is None or (not live and (repo is None or mode == "backup")):
             self.say("no settings yet, launch it once")
             return
-        if merged != shared:
+        if merged != shared or self.wizard(live, mode):
             with self.stopped():
                 live, shared, merged, conflicts = self.plan(mode, repo)  # the app may save on quit
                 if live and not os.path.exists(self.base_file):
                     write_text(self.base_file.replace(".json", ".before.plist"), plistlib.dumps(no_nulls(live)), 0o600)
                 self.copy_icons(merged, self.repo_icons, self.live_icons)
-                self.app.store.write(live, self.live_form(merged, live, shared))
-            self.say("repo -> live: " + changed(shared, merged))
+                self.app.store.write(live, {**self.live_form(merged, live, shared), **self.wizard(live, mode)})
+            self.say("repo -> live: " + (changed(shared, merged) or "first-run wizard skipped"))
         text = to_text(merged)
         if merged != repo or text != to_text(stored):
             self.copy_icons(merged, self.live_icons, self.repo_icons)

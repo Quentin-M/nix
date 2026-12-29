@@ -241,12 +241,27 @@ check({"hotkey": {"keyCode": 63}}, repo("muesli/config.json"), "muesli: no key o
 put_repo("muesli/config.json", {"hotkey": {"keyCode": 61}})
 alice.appsync()
 with open(alice.path(MUESLI)) as f:
-    check({"hotkey": {"keyCode": 61}, "openai_api_key": "k", "user_name": "A"}, json.load(f), "muesli: pulled hotkey applied, API key kept")
+    done = {"has_completed_onboarding": True, "onboarding_use_case": "dictation_and_meetings"}
+    check({"hotkey": {"keyCode": 61}, "openai_api_key": "k", "user_name": "A", **done}, json.load(f), "muesli: pulled hotkey applied, API key kept, wizard skipped")
 
 with open(alice.path(MUESLI), "w") as f:
     json.dump({"hotkey": {"keyCode": 61}, "has_completed_onboarding": True, "onboarding_use_case": "x", "launch_at_login": True}, f)
 alice.appsync()
 check({"hotkey": {"keyCode": 61}}, repo("muesli/config.json"), "muesli: onboarding and login start stay on the Mac")
+with open(alice.path(MUESLI)) as f:
+    check("x", json.load(f)["onboarding_use_case"], "muesli: a finished wizard is left alone")
+with open(alice.path(MUESLI), "w") as f:
+    json.dump({"hotkey": {"keyCode": 61}, "has_completed_onboarding": False, "onboarding_use_case": "dictation"}, f)
+alice.appsync()
+with open(alice.path(MUESLI)) as f:
+    check({"hotkey": {"keyCode": 61}, **done}, json.load(f), "muesli: wizard skipped with nothing else to sync")
+put_repo("muesli/config.json", {"hotkey": {"keyCode": 61}, "meeting_transcription_backend": "parakeet"})
+alice.appsync()
+with open(alice.path(MUESLI), "w") as f:
+    json.dump({"hotkey": {"keyCode": 61}, **done, "meeting_transcription_backend": "apple-speech"}, f)
+alice.appsync()
+with open(alice.path(MUESLI)) as f:
+    check(["parakeet"] * 2, [c["meeting_transcription_backend"] for c in (json.load(f), repo("muesli/config.json"))], "muesli: its stand-in speech model never reaches the repo")
 
 # DockDoor: icon files travel with the settings.
 install("DockDoor Pro")
