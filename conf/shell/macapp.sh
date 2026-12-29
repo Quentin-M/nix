@@ -25,7 +25,8 @@ macapp_install() {
   git -C "$work" -c advice.detachedHead=false checkout -q --force --detach FETCH_HEAD
   rev="$(git -C "$work" rev-parse HEAD)"
 
-  identities="$(security find-identity -v -p codesigning)"
+  # -v still lists a revoked certificate, tagged CSSMERR_TP_CERT_REVOKED.
+  identities="$(security find-identity -v -p codesigning | grep -v CSSMERR_ || true)"
   local kind line=
   for kind in '"Developer ID Application: ' '"Apple Development: ' '"'; do
     line="$(grep -m1 -F "$kind" <<<"$identities" || true)"
