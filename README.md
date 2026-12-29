@@ -37,7 +37,7 @@ agent each.
 - App settings (DockDoor Pro, Wave Link, BetterShot, Muesli, Bloom, Dimble, Stats, Hammerspoon, LuLu, Alfred) sync
   on every `make nix`: a three-way merge against the last sync, so changes made on this Mac land in `settings/` of
   the private q repo (`make nix` commits and pushes them) and pulled changes land in the apps. If both sides changed
-  a setting, this Mac wins. Without the q checkout around this repo, `make nix` warns and syncs nothing.
+  a setting, this Mac wins; one listed in `settings/followers.json` only takes that app's settings. Without the q checkout around this repo, `make nix` warns and syncs nothing.
   - `appsync` runs the merge alone; `appsync backup|restore [app]` makes this Mac or the repo win everywhere
   - Licenses, tokens, permissions, Dimble's icon layout and LuLu's rules stay on each Mac
 

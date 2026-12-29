@@ -71,7 +71,7 @@ class Mac:
 
     def appsync(self, *args):
         open(self.path("calls"), "w").close()
-        env = {"HOME": self.home, "PATH": f"{stubs}:/usr/bin:/bin", "APPSYNC_CONF": conf, "APPSYNC_APPS": apps}
+        env = {"HOME": self.home, "PATH": f"{stubs}:/usr/bin:/bin", "APPSYNC_CONF": conf, "APPSYNC_APPS": apps, "APPSYNC_HOST": os.path.basename(self.home)}
         r = subprocess.run([sys.executable, "-I", f"{here}/appsync.py", *args], env=env, capture_output=True, text=True)
         self.out = r.stdout + r.stderr
         with open(self.path("calls")) as f:
@@ -229,6 +229,17 @@ alice.appsync()
 bob.appsync()
 check({"channelToMix": [{"id": "a", "v": 2}, {"id": "b", "v": 3}], "mixes": [{"id": "z", "v": 4}, {"id": "n", "v": 1}]}, wave(bob), "wavelink: edits, an added and a deleted mix all merge")
 check(False, "changed on both sides" in bob.out, "wavelink: no conflict")
+pro = {"channelToMix": [{"id": "a", "v": 5}], "mixes": [{"id": "z", "v": 5}]}
+put_repo("followers.json", {"wavelink": ["bob"]})
+put_repo("wavelink/config.json", pro)
+wave(bob, {"channelToMix": [], "mixes": [{"id": "z", "v": 9}]})
+bob.appsync()
+check((pro, pro), (wave(bob), repo("wavelink/config.json")), "followers: takes the repo's settings, sends none")
+wave(alice, {**pro, "mixes": [{"id": "z", "v": 6}]})
+alice.appsync("backup", "wavelink")
+check(6, repo("wavelink/config.json")["mixes"][0]["v"], "followers: other Macs still send theirs")
+os.remove(os.path.join(conf, "followers.json"))
+bob.appsync()
 
 # Muesli: API keys stay, through a restore too.
 install("Muesli")

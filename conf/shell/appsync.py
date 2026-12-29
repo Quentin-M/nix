@@ -9,6 +9,9 @@ sync     merge what changed on this Mac and in the repo since the last sync, key
 backup   this Mac wins everywhere
 restore  the repo wins everywhere
 
+settings/followers.json names Macs that only take an app's settings, {"app": ["LocalHostName"]}: for a
+Mac without the hardware the settings are about.
+
 The base of the merge is the last synced copy, in ~/.local/state/appsync. An app restarts only when
 its live settings must change. Licenses, tokens, permissions, window state and anything naming one
 Mac's apps or folders stay on the Mac. Values holding JSON are stored as {"$json": ...} (from
@@ -178,7 +181,7 @@ APPS = {
         Defaults("com.asiafu.Bloom"),
         ("-x", "Bloom"),
         WINDOWS + "|BloomAppHasOpened$|BloomTrial|BloomWindowSizeCache"
-        "|BloomWorkspaces$"  # folders open in each tab
+        "|BloomWorkspaces$|BloomRecent"  # folders open in each tab, folders and servers used lately
         "|BloomViewOptionsDirectory-",  # one key per visited folder, its path in the name
     ),
     "dimble": App(
@@ -524,6 +527,8 @@ def main(argv, home=None):
     os.makedirs(state, exist_ok=True)
     os.chmod(state, 0o700)  # first-sync copies hold whole configs, API keys included
     failed = False
+    host = os.environ.get("APPSYNC_HOST") or run("scutil", "--get", "LocalHostName", check=False).stdout.decode().strip()
+    followers = read_json(os.path.join(conf, "followers.json")) or {}
     for key in names or [*APPS, "alfred"]:
         name = APPS[key].name if key in APPS else "Alfred 5"
         if not os.path.isdir(os.path.join(installed, f"{name}.app")):
@@ -532,7 +537,8 @@ def main(argv, home=None):
             if key == "alfred":
                 alfred(mode, conf, state)
             else:
-                Sync(key, APPS[key], conf, state, home).sync(mode)
+                follows = mode == "sync" and host in followers.get(key, []) and os.path.exists(os.path.join(conf, APPS[key].repo))
+                Sync(key, APPS[key], conf, state, home).sync("restore" if follows else mode)
         except (Exception, SystemExit) as e:
             detail = getattr(e, "stderr", None)
             print(f"{name}: {mode} failed: {e}{' ' + detail.decode().strip() if detail else ''}", file=sys.stderr)
