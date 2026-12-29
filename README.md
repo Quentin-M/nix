@@ -11,7 +11,9 @@ git clone git@github.com:Quentin-M/nix.git ~/.config/nixpkgs
 
 ### MacOS
 
-Launch each app once and grant what it asks in System Settings → Privacy & Security. The apps in
+Allow Hammerspoon under Privacy & Security → Accessibility once. `make nix` then has it click through the other
+apps' permissions (`conf/shell/grants.sh`); macOS still asks for Touch ID or the password. Muesli's microphone
+is accepted the same way; Better Shot's microphone and camera still ask on first use. The apps in
 `keepRunning` (`conf/pkgs/homebrew.nix`) start at login and come back whenever they exit, through one launchd
 agent each.
 

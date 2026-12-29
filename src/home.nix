@@ -187,7 +187,9 @@ in
           setupHerdrApp = config.lib.dag.entryAfter ["linkGeneration"] ''
             src=${paddock}/config/herdr/app
             dst=${config.xdg.configHome}/herdr-app
-            (cd "$src" && find . -type f) | while read -r f; do
+            [[ -L $dst/layouts/my-main.json ]] && known=1 || known=
+            # Reversed: themes land before the settings and layouts that name them.
+            (cd "$src" && find . -type f | sort -r) | while read -r f; do
               f=''${f#./}
               $DRY_RUN_CMD mkdir -p "$dst/$(dirname "$f")"
               case $f in
@@ -200,6 +202,10 @@ in
               esac
               $DRY_RUN_CMD mv -f "$dst/$f.new" "$dst/$f"
             done
+            # First time on this Mac: show our layout. Later the app remembers the one in use.
+            if [[ -z $known && -x $HOME/.local/bin/herdr-app ]]; then
+              $DRY_RUN_CMD "$HOME/.local/bin/herdr-app" do layout.switch --name my-main || true
+            fi
           '';
         }
         // lib.optionalAttrs stdenv.isDarwin {
@@ -207,7 +213,6 @@ in
           # worktree to commit, what a pull brought lands in the apps.
           setupAppSettings = config.lib.dag.entryAfter ["writeBoundary"] ''
             $DRY_RUN_CMD ${lib.getExe appsync} || echo "appsync: an app failed, see above; the switch goes on" >&2
-            $DRY_RUN_CMD ${repo}/conf/wavelink/wavelink.sh plugins
           '';
 
           # Free Cmd+Space for Alfred: disable Spotlight's "Show Spotlight search" (id 64).

@@ -84,7 +84,8 @@ Avoid Resonant High Pass (it bumps at the cutoff) and pitch effects for a deeper
 ## Plugins
 
 Audio Unit plugins are licensed Marketplace downloads (~255 MB), so they stay out of git.
-Install them from Wave Link → Marketplace → Audio effects; `make nix` lists any that are missing.
+Install them once, on one Mac, from Wave Link → Marketplace → Audio effects. `make nix` saves them to
+`$WAVELINK_STORE` (an rsync destination) and installs them from there on the other Macs.
 
 | Plugin | Vendor | Role |
 |---|---|---|
@@ -148,7 +149,7 @@ Prior art: [joschi127/focusrite-tools](https://github.com/joschi127/focusrite-to
 
 1. `make nix`: installs the casks and websocat, links Hammerspoon, seeds `config.json`, lists
    missing plugins.
-2. Install the 5 plugins from Wave Link → Marketplace (needs an Elgato login; no CLI or public URLs).
+2. The plugins come from `$WAVELINK_STORE`; without a copy there, install them from Wave Link → Marketplace.
 3. Launch Hammerspoon and grant it Accessibility.
 4. Approve "q-hammerspoon" in Focusrite Control.
 5. On different hardware, re-add the mic channel (the config binds Scarlett serial 00079550).
