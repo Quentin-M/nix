@@ -1,6 +1,6 @@
 # BetterShot
 
-BetterShot has no sync of its own, so `prefs.json` carries its settings: after-capture actions,
+BetterShot has no sync of its own, so `settings/bettershot/prefs.json` in the private q repo carries its settings: after-capture actions,
 the floating preview layout, region selection, annotation style and the default beautifier look.
 Presets BetterShot stores as JSON data appear as `{"$data": ...}`; the save folder is written
 under `@HOME@`.

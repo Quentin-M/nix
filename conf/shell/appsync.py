@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""App settings <-> repo, a 3-way merge per app. make nix runs it.
+"""App settings <-> the private q repo (settings/), a 3-way merge per app. make nix runs it and commits.
 
 appsync [sync|backup|restore] [app ...]
 
@@ -10,9 +10,9 @@ backup   this Mac wins everywhere
 restore  the repo wins everywhere
 
 The base of the merge is the last synced copy, in ~/.local/state/appsync. An app restarts only when
-its live settings must change. The repo is public: licenses, tokens, permissions, window state and
-anything naming one Mac's apps or folders stay on the Mac. Values holding JSON are stored as
-{"$json": ...} (from strings) or {"$data": ...} (from Data) so diffs stay readable.
+its live settings must change. Licenses, tokens, permissions, window state and anything naming one
+Mac's apps or folders stay on the Mac. Values holding JSON are stored as {"$json": ...} (from
+strings) or {"$data": ...} (from Data) so diffs stay readable.
 """
 import contextlib
 import json
@@ -510,13 +510,17 @@ def main(argv, home=None):
     # make nix runs this with only nix tools on PATH.
     os.environ["PATH"] += ":/usr/bin:/bin:/usr/sbin:/sbin"
     home = home or os.path.expanduser("~")
-    conf = os.environ.get("APPSYNC_CONF") or os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    here = os.path.dirname(os.path.realpath(__file__))
+    conf = os.environ.get("APPSYNC_CONF") or os.path.normpath(f"{here}/../../../../settings")
     installed = os.environ.get("APPSYNC_APPS", "/Applications")
     state = os.path.join(os.environ.get("XDG_STATE_HOME") or f"{home}/.local/state", "appsync")
     mode, names = (argv[0], argv[1:]) if argv else ("sync", [])
     if mode not in ("sync", "backup", "restore") or any(n not in APPS and n != "alfred" for n in names):
         raise SystemExit(f"usage: appsync [sync|backup|restore] [{'|'.join([*APPS, 'alfred'])} ...]")
 
+    if not os.path.isdir(conf):
+        print(f"appsync: warning: no app settings at {conf}, they live in the private q repo; nothing synced", file=sys.stderr)
+        return False
     os.makedirs(state, exist_ok=True)
     os.chmod(state, 0o700)  # first-sync copies hold whole configs, API keys included
     failed = False
@@ -537,7 +541,7 @@ def main(argv, home=None):
     paths = [p for p in paths if os.path.isdir(os.path.join(conf, p))]
     pending = run("git", "-C", conf, "status", "--short", "--", *paths, check=False).stdout.decode()
     if pending:
-        print(f"appsync: review and commit in {conf}\n{pending}", end="")
+        print(f"appsync: uncommitted in {conf}, make nix commits them\n{pending}", end="")
     return failed
 
 

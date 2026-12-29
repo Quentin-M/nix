@@ -19,7 +19,7 @@ agent each.
 
 | App | Permissions | Notes |
 | --- | --- | --- |
-| Alfred 5 | Accessibility | Activate the Powerpack (Mega Supporter) license. Settings live in `conf/alfred` (`conf/alfred/README.md`); on a fresh Mac launch Alfred once, then rerun nix for the Cmd+Space hotkey (Spotlight's shortcut is disabled) |
+| Alfred 5 | Accessibility | Activate the Powerpack (Mega Supporter) license. Settings live in the private q repo (`settings/alfred/README.md`); on a fresh Mac launch Alfred once, then rerun nix for the Cmd+Space hotkey (Spotlight's shortcut is disabled) |
 | Dimble | Accessibility, Screen Recording | Built from our fork by `make nix` (`make apps` alone too). Needs Xcode. Screen Recording is optional: animations and Live Activities need it |
 | DockDoor Pro | Accessibility, Screen Recording | Replaces the Dock. Settings: `conf/dockdoor/README.md`. Paid: $20 license, 14-day trial |
 | Hammerspoon | Accessibility | Volume keys -> Wave Link |
@@ -32,11 +32,12 @@ agent each.
 - Set 1Password to Cmd+Shift+P
   - Enable its menu bar icon to keep it alive
 
-- Wave Link: install the Marketplace plugins listed in `conf/wavelink/README.md`
+- Wave Link: its plugins come from the private q repo (`conf/wavelink/README.md`)
 
 - App settings (DockDoor Pro, Wave Link, BetterShot, Muesli, Bloom, Dimble, Stats, Hammerspoon, LuLu, Alfred) sync
-  on every `make nix`: a three-way merge against the last sync, so changes made on this Mac land in the repo
-  (review and commit them) and pulled changes land in the apps. If both sides changed a setting, this Mac wins.
+  on every `make nix`: a three-way merge against the last sync, so changes made on this Mac land in `settings/` of
+  the private q repo (`make nix` commits and pushes them) and pulled changes land in the apps. If both sides changed
+  a setting, this Mac wins. Without the q checkout around this repo, `make nix` warns and syncs nothing.
   - `appsync` runs the merge alone; `appsync backup|restore [app]` makes this Mac or the repo win everywhere
   - Licenses, tokens, permissions, Dimble's icon layout and LuLu's rules stay on each Mac
 

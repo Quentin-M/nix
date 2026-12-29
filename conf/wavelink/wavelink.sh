@@ -4,30 +4,39 @@ set -euo pipefail
 
 case "${1:-}" in
   plugins)
-    # The Marketplace needs a login and has no public links, so a Mac that has a plugin leaves a copy on our
-    # server and one that lacks it takes that copy. Never in git: they are licensed downloads.
-    store="${WAVELINK_STORE:?set it to an rsync destination, host:folder}"
+    # The Marketplace needs a login and has no public links, so a Mac that has a plugin packs it into the
+    # private q repo and one that lacks it unpacks that copy. One archive per plugin, named after its version.
+    q="$(cd "$(dirname "$0")" && pwd -P)/../../../.."
+    [[ -d $q/settings ]] || { echo "wavelink: warning: no $q/settings, plugins live in the private q repo; nothing synced" >&2; exit 0; }
+    store="$q/settings/wavelink/plugins"
     dir="$HOME/Library/Audio/Plug-Ins/Components"
-    copy() { /usr/bin/rsync -a --timeout=60 -e '/usr/bin/ssh -o BatchMode=yes -o ConnectTimeout=5' "$@"; }
-    mkdir -p "$dir"
+    mkdir -p "$dir" "$store"
     shopt -s nullglob
-    have=() missing=()
     for c in MONOCORE ElgatoNoiseRemoval ElgatoCompressor ElgatoEq ElgatoDeEsser; do
-      found=("$dir/$c"*.component)
-      if [[ ${#found[@]} -gt 0 ]]; then have+=("${found[@]}"); else missing+=("$c"); fi
+      found=("$dir/$c"*.component) saved=("$store/$c"*.tar.xz)
+      if [[ ${#found[@]} -eq 0 ]]; then
+        if [[ ${#saved[@]} -eq 0 ]]; then
+          echo "Wave Link: $c is missing, install it from Marketplace on one Mac"
+        else
+          /usr/bin/tar -C "$dir" -xf "${saved[0]}"
+          echo "Wave Link: installed $c"
+        fi
+        continue
+      fi
+      # Newest installed bundle, saved when the repo has nothing as new.
+      comp="$(printf '%s\n' "${found[@]}" | sort -V | tail -1)"
+      version="$(/usr/bin/plutil -extract CFBundleVersion raw "$comp/Contents/Info.plist")"
+      if [[ ${#saved[@]} -gt 0 ]]; then
+        stored="${saved[0]##*@}"
+        stored="${stored%.tar.xz}"
+        [[ $(printf '%s\n%s\n' "$stored" "$version" | sort -V | tail -1) != "$stored" ]] || continue
+      fi
+      archive="$store/${comp##*/}@$version.tar.xz"
+      /usr/bin/tar -C "$dir" -cJf "$archive.tmp" "${comp##*/}"
+      mv "$archive.tmp" "$archive"
+      for old in ${saved[@]+"${saved[@]}"}; do [[ $old == "$archive" ]] || rm "$old"; done
+      echo "Wave Link: saved $c $version to the repo"
     done
-    if [[ ${#missing[@]} -gt 0 ]]; then
-      # Only what is missing: --ignore-existing never touches a plugin this Mac already has.
-      copy --ignore-existing "$store/" "$dir/" 2>/dev/null \
-        || echo "Wave Link: no plugin copy at $store (server unreachable, or no Mac has saved one yet)"
-      for c in "${missing[@]}"; do
-        found=("$dir/$c"*.component)
-        if [[ ${#found[@]} -gt 0 ]]; then echo "Wave Link: installed $c"; else echo "Wave Link: $c is missing, install it from Marketplace on one Mac"; fi
-      done
-    fi
-    if [[ ${#have[@]} -gt 0 ]]; then
-      copy "${have[@]}" "$store/" 2>/dev/null || echo "Wave Link: plugins not saved to $store, it is unreachable"
-    fi
     ;;
   level)
     # Break-glass for the main-output mix level: Wave Link's UI has no slider for it.

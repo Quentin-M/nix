@@ -7,10 +7,10 @@ dial. Everything here applies with `make nix`.
 |---|---|---|
 | Wave Link + Hammerspoon casks | `conf/pkgs/homebrew.nix` | `/Applications` |
 | websocat (Hammerspoon → Wave Link) | `src/home.nix` packages | `/etc/profiles/per-user/$USER/bin/websocat` |
-| Wave Link config (mixes, routing, effect state) | `conf/wavelink/config.json` | `~/Library/Application Support/com.elgato.WaveLink3/config.json` |
+| Wave Link config (mixes, routing, effect state) | q: `settings/wavelink/config.json` | `~/Library/Application Support/com.elgato.WaveLink3/config.json` |
 | Sync script | `conf/shell/appsync.py` | `~/.local/bin/appsync` |
 | Dial/mute mapping | `conf/hammerspoon/init.lua` | `~/.hammerspoon` (out-of-store symlink) |
-| Plugins (Marketplace, not in git) | the table below | `~/Library/Audio/Plug-Ins/Components/` |
+| Plugins (Marketplace downloads) | q: `settings/wavelink/plugins/` | `~/Library/Audio/Plug-Ins/Components/` |
 
 ## Config sync
 
@@ -83,9 +83,9 @@ Avoid Resonant High Pass (it bumps at the cutoff) and pitch effects for a deeper
 
 ## Plugins
 
-Audio Unit plugins are licensed Marketplace downloads (~255 MB), so they stay out of git.
-Install them once, on one Mac, from Wave Link → Marketplace → Audio effects. `make nix` saves them to
-`$WAVELINK_STORE` (an rsync destination) and installs them from there on the other Macs.
+Audio Unit plugins are licensed Marketplace downloads (~255 MB, ~50 MB packed), so they go in the private q
+repo only. Install them once, on one Mac, from Wave Link → Marketplace → Audio effects. `make nix` packs them
+into `settings/wavelink/plugins/`, commits, and unpacks them on the Macs that lack them.
 
 | Plugin | Vendor | Role |
 |---|---|---|
@@ -147,9 +147,8 @@ Prior art: [joschi127/focusrite-tools](https://github.com/joschi127/focusrite-to
 
 ## New Mac
 
-1. `make nix`: installs the casks and websocat, links Hammerspoon, seeds `config.json`, lists
-   missing plugins.
-2. The plugins come from `$WAVELINK_STORE`; without a copy there, install them from Wave Link → Marketplace.
+1. `make nix`: installs the casks and websocat, links Hammerspoon, seeds `config.json`, unpacks the plugins.
+2. A plugin no Mac has saved yet comes from Wave Link → Marketplace.
 3. Launch Hammerspoon and grant it Accessibility.
 4. Approve "q-hammerspoon" in Focusrite Control.
 5. On different hardware, re-add the mic channel (the config binds Scarlett serial 00079550).

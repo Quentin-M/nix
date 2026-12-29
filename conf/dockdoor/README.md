@@ -1,6 +1,7 @@
 # DockDoor Pro
 
-DockDoor Pro replaces the macOS Dock. It has no iCloud sync, so this folder carries its settings:
+DockDoor Pro replaces the macOS Dock. It has no iCloud sync, so `settings/dockdoor/` in the private q repo
+carries its settings:
 
 - `prefs.json` - every setting, dock profiles and widgets included. Every Mac gets the same
   file; pick the profile for the machine inside DockDoor.
